@@ -6,6 +6,23 @@ These instructions govern work in Probably-Stolen-Toolbox. The user's current re
 
 Treat CFF as the private research, development, evidence, and release archive. Treat this GitHub repository as the version-controlled home for the specific community tools and mods the user has approved for inclusion. Do not assume that a CFF artifact is ready to import or publish.
 
+## Approved project scope
+
+Only the following projects are approved for inclusion in this repository:
+
+Webtools:
+- Appraisal Workbench
+- PS Ranching Tool
+- PS Wine Tool
+- PS Aquaponics
+- PS Machine Stat Calculator
+
+Game mods:
+- PS Inventory Data Exporter (PSIDE)
+- PS Livestock Identifier (PSLI)
+
+This is an explicit allowlist, not an instruction to import or release everything immediately. Do not add, import, list in navigation, or publish any other project without the user's explicit approval. Keep each approved project's import and release subject to the established review and authorization process.
+
 ## Working roles and step-by-step execution
 
 - Make the required execution mode unmistakable at the start of each step: STAY IN GPT (NO CODEX NEEDED), or SWITCH TO CODEX (CODEX REQUIRED). If Codex is needed, give it a small self-contained task, exact scope, expected output, verification and stopping point.
