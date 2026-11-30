@@ -1,0 +1,62 @@
+# Local settings, credentials and private keys
+.env
+.env.*
+!.env.example
+*.local
+*.user
+*.suo
+*.pfx
+*.p12
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Local IDE settings and operating system files
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generated builds, dependencies and test output
+[Bb]in/
+[Oo]bj/
+node_modules/
+[Tt]est[Rr]esults/
+coverage/
+*.dll
+*.exe
+*.pdb
+*.log
+*.zip
+*.7z
+
+# Local game dependencies, runtime and installation staging
+[Aa]ssembly-CSharp*
+UnityEngine*.dll
+Unity.*.dll
+BepInEx/
+MelonLoader/
+Managed/
+GameReferences/
+game-references/
+MOVE CONTENTS TO MOD FOLDER/
+
+# Private native saves, per-run registries and generated exports
+*.es3
+*.es3.bak
+GameSlot*/
+Run-*/
+[Ss]aves/
+[Ee]xports/
+[Dd]ata [Ee]xports/
+rat-identities.json
+fish-identities.json
+*-GameDay*.json
+*-GameDay*.json.gz
+
+# Private materials (review all staged files; ignore rules alone are not a security audit)
+private/
+research-private/
