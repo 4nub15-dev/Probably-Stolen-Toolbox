@@ -9,7 +9,7 @@
   const routes = [
     ['home', 'Home', 'index.html', true],
     ['appraisal', 'Appraisal', 'appraisal/index.html', true],
-    ['ranching', 'Ranching', 'ranching/index.html', false],
+    ['ranching', 'Ranching', 'ranching/index.html', true],
     ['aquaponics', 'Aquaponics', 'aquaponics/index.html', false],
     ['wine', 'Wine', 'wine/index.html', false],
     ['machines', 'Machines', 'machine-stats/index.html', false],
