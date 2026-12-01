@@ -7,7 +7,7 @@
   const root = new URL('../', assets);
   // Enable routes as their pages are imported and reviewed.
   const routes = [
-    ['home', 'Home', 'index.html', false],
+    ['home', 'Home', 'index.html', true],
     ['appraisal', 'Appraisal', 'appraisal/index.html', true],
     ['ranching', 'Ranching', 'ranching/index.html', false],
     ['aquaponics', 'Aquaponics', 'aquaponics/index.html', false],

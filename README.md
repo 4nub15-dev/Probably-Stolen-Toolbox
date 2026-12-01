@@ -4,7 +4,7 @@ A community-made collection of webtools, calculators and mods for Probably Stole
 
 ## Project status
 
-The repository is currently a private staging workspace. The directories below are placeholders for approved projects, not downloadable releases. Each project will be reviewed and imported individually before any public launch.
+The repository is currently a private staging workspace. The [Toolbox homepage](docs/index.html), shared navigation and Appraisal Workbench v1.5.2 are present. Remaining projects will be reviewed and imported individually before any public launch. No public releases are available yet.
 
 ## Webtools
 
@@ -16,7 +16,7 @@ The repository is currently a private staging workspace. The directories below a
 | PS Wine Tool | `docs/wine/` |
 | PS Machine Stat Calculator | `docs/machine-stats/` |
 
-The `docs/assets/` directory is reserved for approved shared website assets. GitHub Pages is not enabled yet.
+The `docs/assets/` directory contains the shared navigation and its seven icons. GitHub Pages is not enabled yet.
 
 ## Game mods
 
@@ -29,6 +29,6 @@ Mod installation instructions, compatible game versions and downloadable builds 
 
 ## Development
 
-See [AGENTS.md](AGENTS.md) for repository development and release rules. No tools or mods have been imported at this setup stage.
+See [AGENTS.md](AGENTS.md) for repository development and release rules. The first webtool has been imported; other webtools and mods remain pending.
 
 This is an unofficial community project.
