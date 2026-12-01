@@ -84,8 +84,16 @@ header{border-bottom:1px solid #263845}.head-inner{min-height:83px;display:flex;
 .copy-manual{max-width:100%;width:115px;background:#0b2429;border:1px solid #ffcb8d;color:#fff;border-radius:7px;padding:8px;font:800 14px ui-monospace,Consolas,monospace;text-align:center}
 @media(max-width:550px){.summary-copy-row{gap:8px}.final-summary{padding:19px 10px}.final-summary output{font-size:clamp(46px,11vw,68px)}.copy-price{min-width:88px;padding:10px;font-size:12px}.receipt-copy-row .total{font-size:clamp(42px,11vw,60px)}}
 </style>
+<style>
+/* Shared Toolbox header; retain the original standalone header if unavailable. */
+ps-toolbox-nav { display:block; }
+ps-toolbox-nav:not(:defined) { display:none; }
+ps-toolbox-nav:defined + header { display:none; }
+</style>
+<script src="../assets/toolbox-nav.js" defer></script>
 </head>
 <body>
+<ps-toolbox-nav page="appraisal"></ps-toolbox-nav>
 <header><div class="wrap head-inner"><div class="brand"><span class="logo" aria-hidden="true">PS</span><div><div class="brand-title">Probably Stolen</div><div class="brand-note">Appraisal workbench</div></div></div><span class="offline"><span class="dot"></span> OFFLINE READY</span></div></header>
 <div class="wrap">
   <section class="intro"><div><div class="eyebrow">Field utility / Appraiser Board</div><h1>Appraisal Workbench<span>.</span></h1><p>Select an item, inspect its features, and receive an itemized appraisal receipt. Everything runs inside this one HTML file.</p></div><div class="version">v1.5.2 · SINGLE FILE</div></section>

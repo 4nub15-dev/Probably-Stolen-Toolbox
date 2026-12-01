@@ -6,7 +6,9 @@ An unofficial, free companion webtool for Probably Stolen. Select an appraisal k
 
 ## Use
 
-Open [index.html](index.html) in a modern browser. The original standalone HTML contains its styles, calculator logic and reference images; no installation, external library or server is required. Reference-guide links require internet access when opened. This is an Appraiser Board estimate, not a shop resale estimate.
+Open [index.html](index.html) in a modern browser. The original standalone HTML contains its styles, calculator logic and reference images; no installation, external library or server is required. Reference-guide links require internet access when opened.
+
+The Toolbox-hosted copy also loads the optional shared navigation from `../assets/toolbox-nav.js`. When that local script is absent, the original header remains visible and the calculator works as a single HTML file. The calculator version remains 1.5.2; this is a site integration, not a new standalone release. This is an Appraiser Board estimate, not a shop resale estimate.
 
 Supported kits:
 - Cybernetic Hand
@@ -33,4 +35,4 @@ Third-party artwork is not licensed by this repository. Redistribution permissio
 
 ## Import status
 
-Imported unchanged from the numbered v1.5.2 standalone HTML. The archived numbered and current Latest source text were identical at import. This is a private staging import, not a public release. See [CHANGELOG.md](CHANGELOG.md).
+Initially imported unchanged from the numbered v1.5.2 standalone HTML; the website copy now includes the optional shared header. The archived numbered and current Latest source text were identical at import. This is a private staging import, not a public release. See [CHANGELOG.md](CHANGELOG.md).
