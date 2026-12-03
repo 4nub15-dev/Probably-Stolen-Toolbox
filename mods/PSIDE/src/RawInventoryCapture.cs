@@ -56,9 +56,26 @@ namespace ps_inventory_data_exporter
             saved.ReadStore(store);
             AddRoots(entry);
             foreach (GameItem item in discovered) if (item != null) AddNode(item);
-            return Finish(store, discovered.Count, slot, day);
+            var snapshot = Finish(store, discovered.Count, slot, day);
+            try
+            {
+                var context = new AquacultureLiveContext(itemIds, NodeReference);
+                snapshot["aquacultureContext"] = context.Capture(store, items);
+            }
+            catch (Exception ex)
+            {
+                snapshot["aquacultureContext"] = Obj("schema", "ps_inventory_data_exporter/aquaculture-context/1",
+                    "extractionComplete", false, "errors", new List<object> { Obj("section", "context", "reason", ex.Message) },
+                    "forecastValidated", false);
+            }
+            return snapshot;
         }
 
+        private string NodeReference(GraphNodeStorage value)
+        {
+            Node node;
+            return value != null && nodes.TryGetValue(value, out node) ? node.Id : null;
+        }
         // Pure graph entry point used by the verification harness. No Unity native calls.
         internal Dictionary<string, object> CaptureGraph(IEnumerable<GameItem> discovered,
             IDictionary<string, GraphNodeStorage> sourceRoots, SavedIdentityIndex identities)

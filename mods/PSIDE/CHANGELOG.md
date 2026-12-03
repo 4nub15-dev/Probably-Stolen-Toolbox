@@ -1,3 +1,9 @@
+# v0.1.17 - Full aquaculture capture restored
+
+- Recover the earlier aquaculture-capable source while preserving the export notification and build references.
+- Restore typed inputs, live RAS context and definitions; keep the raw schema, read-only capture and PSLI integration.
+- Fresh in-game export verified complete with no errors; Aquaponics forecasts restored. Portable install ZIP and remaining importer checks pending.
+
 # v0.1.16 - Notification build fix
 
 - Reference the installed UnityEngine.TextRenderingModule.dll in both the mod and verification projects (TextAnchor).

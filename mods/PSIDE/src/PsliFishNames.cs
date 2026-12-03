@@ -12,7 +12,7 @@ namespace ps_inventory_data_exporter
     internal static class PsliFishNames
     {
         // A present modified entry overrides the original even when disabled.
-        private static Dictionary<string, object> Tag(Dictionary<string, object> record, string key)
+        internal static Dictionary<string, object> Tag(Dictionary<string, object> record, string key)
         {
             object value;
             var modified = Get(record, "modifiedState") as Dictionary<string, object>;

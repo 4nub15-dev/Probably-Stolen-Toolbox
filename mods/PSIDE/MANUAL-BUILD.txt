@@ -1,4 +1,4 @@
-MANUAL BUILD / INSTALL - ps_inventory_data_exporter v0.1.16
+MANUAL BUILD / INSTALL - ps_inventory_data_exporter v0.1.17
 
 Automatic method: just double-click BUILD.cmd.
 

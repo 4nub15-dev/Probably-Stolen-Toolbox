@@ -1,4 +1,4 @@
-# ps_inventory_data_exporter v0.1.16
+# ps_inventory_data_exporter v0.1.17
 # Auto-detects Steam libraries, builds OUTSIDE Mods, stages a manual copy,
 # and installs only if the game is closed. No game saves are modified.
 param(
@@ -136,7 +136,7 @@ if (-not (Test-Path -LiteralPath $Project -PathType Leaf)) { throw 'Source .cspr
 if (-not (Test-Path -LiteralPath (Join-Path $Stage 'manifest.xml') -PathType Leaf)) { throw 'Staged manifest missing.' }
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) { throw '.NET SDK not found.' }
 
-Write-Host 'Building ps_inventory_data_exporter v0.1.16...' -ForegroundColor Cyan
+Write-Host 'Building ps_inventory_data_exporter v0.1.17...' -ForegroundColor Cyan
 & dotnet build $Project -c Release --nologo "-p:PS_GAME_DIR=$Selected"
 if ($LASTEXITCODE -ne 0) { throw "dotnet build failed (exit code $LASTEXITCODE)." }
 if (-not (Test-Path -LiteralPath $Dll -PathType Leaf)) { throw 'Compiler did not produce the DLL.' }

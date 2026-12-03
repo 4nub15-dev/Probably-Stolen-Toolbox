@@ -7,14 +7,14 @@ using System.Reflection;
 using System.Text;
 using UnityEngine;
 
-// Probably Stolen Inventory Data Exporter (ps_inventory_data_exporter) v0.1.16
+// Probably Stolen Inventory Data Exporter (ps_inventory_data_exporter) v0.1.17
 // Manual-only read-only snapshots. No save writes, network, polling, or background sync.
 namespace ps_inventory_data_exporter
 {
     public sealed class ModEntry : IMod
     {
         internal const string ModId = "ps_inventory_data_exporter";
-        internal const string Version = "0.1.16";
+        internal const string Version = "0.1.17";
         private const int MaxItems = 10000;
         private const int MaxJsonChars = 64000000;
         private const BindingFlags Members = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
@@ -39,7 +39,7 @@ namespace ps_inventory_data_exporter
                     PlayerPrefs.GetInt("ps_ranching_telemetry.profile_save_key_v014", (int)KeyCode.L)));
             if (ExportShortcut.IsBaseKey((KeyCode)saved))
                 exportKey = (KeyCode)saved;
-            log.Log("ps_inventory_data_exporter v0.1.16 raw exporter initialized. Press Ctrl + " + exportKey + " after loading a save to export once. Export is blocked while typing.");
+            log.Log("ps_inventory_data_exporter v0.1.17 raw exporter initialized. Press Ctrl + " + exportKey + " after loading a save to export once. Export is blocked while typing.");
         }
 
         public void OnEnable()
@@ -100,6 +100,21 @@ namespace ps_inventory_data_exporter
                 // No naming write, item mutation, forced native save or fallback to another playthrough.
                 PsliNames.Attach(snapshot, TooltipFolder());
                 PsliFishNames.Attach(snapshot, TooltipFolder());
+                // Optional convenience metadata must not prevent the raw export.
+                try
+                {
+                    AquacultureInputs.Attach(snapshot);
+                    snapshot["aquacultureInputsStatus"] = "available";
+                }
+                catch (Exception ex)
+                {
+                    snapshot["aquacultureInputsStatus"] = "unavailable";
+                    snapshot["aquacultureInputsError"] = ex.Message;
+                    log.Warning("Aquaculture convenience fields unavailable: " + ex.Message);
+                }
+                var aquacultureContext = snapshot["aquacultureContext"] as Dictionary<string, object>;
+                if (aquacultureContext != null && !(bool)aquacultureContext["extractionComplete"])
+                    log.Warning("Aquaculture context has unavailable fields; inspect aquacultureContext.errors.");
                 string json = JsonCodec.Encode(snapshot);
                 if (json.Length > MaxJsonChars) throw new InvalidOperationException("Raw export exceeds 64 million characters; no truncated file written.");
                 var counts = (Dictionary<string, object>)snapshot["counts"];
