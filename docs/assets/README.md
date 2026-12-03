@@ -21,7 +21,7 @@ The component uses local PNG files, resolves routes relative to its own script, 
 | Machines | Original purifier sprite (Items/items_tool2) |
 | Mods | Original module_red_2 sprite |
 
-Probably Stolen artwork belongs to its respective rights holders. The Toolbox is unofficial and non-commercial. Redistribution permission has not been independently established. This notice does not license game assets.
+Probably Stolen artwork belongs to its respective rights holders. The Toolbox uses authentic artwork to support a free, unofficial, non-commercial community resource. No ownership of the game's artwork or official endorsement is claimed.
 
 ## Verification
 

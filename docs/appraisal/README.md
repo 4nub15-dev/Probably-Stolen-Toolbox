@@ -31,7 +31,7 @@ Reference sources:
 - [Appraisal manuals and guides](https://wikily.gg/probably-stolen/manuals-and-guides/)
 - [Ribwich rules](https://wikily.gg/probably-stolen/manuals-and-guides/ribwich-appraisal-guide)
 
-Third-party artwork is not licensed by this repository. Redistribution permission has not been independently confirmed; attribution does not establish permission.
+The Toolbox is free and non-commercial, and uses authentic game artwork to complement Probably Stolen.
 
 ## Import status
 

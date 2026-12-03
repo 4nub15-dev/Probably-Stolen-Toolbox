@@ -1,6 +1,6 @@
 # 4nub's PS Toolbox
 
-A community-made collection of webtools, calculators and mods for Probably Stolen.
+A free, unofficial, non-commercial collection of community-made webtools, calculators and mods for Probably Stolen. The Toolbox complements the game and uses authentic game artwork where appropriate. Original game assets belong to their respective rights holders.
 
 ## Project status
 
