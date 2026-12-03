@@ -36,6 +36,9 @@ h3 {font-size:16px;line-height:1.3;margin:0 0 6px;overflow-wrap:anywhere}
 .actions {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto;font-size:12px}
 .open {color:var(--accent);font-weight:700;text-decoration:none}
 .open:hover {text-decoration:underline}
+.download {display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border-radius:6px;background:var(--accent);color:var(--bg);font-weight:750;text-decoration:none}
+.download:hover {filter:brightness(1.12)}
+.download:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
 .open:focus-visible {outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
 .version,.pending {color:var(--muted);font-size:11px}
 footer {border-top:1px solid var(--border);padding:18px 0 24px;font-size:12px;color:var(--muted);text-align:center}
@@ -64,8 +67,8 @@ footer p {margin:4px 0}
       <div class="details">
         <h3>v0.1.16</h3>
         <p>Export local inventory snapshots for compatible Toolbox utilities. Press Ctrl + L (or Ctrl + your configured key) after loading a save. Matching PS Livestock Identifier names are included when available.</p>
-        <p>Targets game 0.46D. Maintainer-tested in game, including the export toast. Installation ZIP prepared; GitHub Release pending.</p>
-        <div class="actions"><a class="open" href="https://github.com/4nub15-dev/Probably-Stolen-Toolbox/tree/main/mods/PSIDE">Source and build instructions</a><span class="pending">GitHub Release pending</span></div>
+        <p>Targets game 0.46D. Maintainer-tested in game, including the export toast. Close the game and extract the ZIP into the Probably Stolen game directory. No builder required. Preserve existing exports and settings when updating.</p>
+        <div class="actions"><a class="download" href="https://github.com/4nub15-dev/Probably-Stolen-Toolbox/releases/download/pside-v0.1.16/ps_inventory_data_exporter-0.1.16.zip" aria-label="Download PSIDE v0.1.16 ZIP">Download ZIP</a><span class="version">28.2 KB</span><a class="open" href="https://github.com/4nub15-dev/Probably-Stolen-Toolbox/tree/main/mods/PSIDE">Source and build instructions</a></div>
       </div>
     </article>
   </section>
@@ -75,8 +78,8 @@ footer p {margin:4px 0}
       <div class="details">
         <h3>v0.4.0</h3>
         <p>Permanent rat and fish labels, native UIDs and optional cage UID. Identity registries and enriched JSON copies are stored separately from native saves.</p>
-        <p>Targets game 0.46D. Maintainer-tested in game. Preserve existing identity folders when upgrading; see the instructions. Installation ZIP prepared; GitHub Release pending.</p>
-        <div class="actions"><a class="open" href="https://github.com/4nub15-dev/Probably-Stolen-Toolbox/tree/main/mods/PSLI">Source and build instructions</a><span class="pending">GitHub Release pending</span></div>
+        <p>Targets game 0.46D. Maintainer-tested in game. Close the game and extract the ZIP into the Probably Stolen game directory. No builder required. Back up and preserve existing identity folders when upgrading; see the instructions.</p>
+        <div class="actions"><a class="download" href="https://github.com/4nub15-dev/Probably-Stolen-Toolbox/releases/download/psli-v0.4.0/PS_Livestock_Identifier-0.4.0.zip" aria-label="Download PSLI v0.4.0 ZIP">Download ZIP</a><span class="version">23.1 KB</span><a class="open" href="https://github.com/4nub15-dev/Probably-Stolen-Toolbox/tree/main/mods/PSLI">Source and build instructions</a></div>
       </div>
     </article>
   </section>
