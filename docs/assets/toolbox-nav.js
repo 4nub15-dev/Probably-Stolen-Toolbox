@@ -13,7 +13,7 @@
     ['aquaponics', 'Aquaponics', 'aquaponics/index.html', true],
     ['wine', 'Wine', 'wine/index.html', true],
     ['machines', 'Machines', 'machine-stats/index.html', true],
-    ['mods', 'Mods', 'mods/index.html', false]
+    ['mods', 'Mods', 'mods/index.html', true]
   ];
   const css = `
     :host { display:block; color:#e1eeef; font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif; }

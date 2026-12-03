@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ps_inventory_data_exporter Snapshot Inspector v0.1.12</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#10181d;color:#e5f1ed;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1050px;margin:30px auto;padding:0 18px 50px}h1{font-size:25px;margin-bottom:4px}p{color:#a9bab7;margin-top:0}.top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}input[type=file]{border:1px solid #436360;background:#1a292f;padding:13px;border-radius:10px;width:100%;color:#d8f3e7}section{border:1px solid #334d4a;border-radius:12px;background:#19262d;padding:16px;margin-top:13px}section h2{margin:0 0 10px;font-size:18px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.card{background:#203237;border-radius:9px;padding:11px}.k{color:#a8b9b5;font-size:12px}.v{font-size:22px;font-weight:700;overflow-wrap:anywhere}.warn{color:#f4c781}.good{color:#91deb0}.bad{color:#ef9696}code{color:#b9dfdb}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;text-align:left;border-bottom:1px solid #36504c}th{color:#b8cfc7}td{overflow-wrap:anywhere} .table-wrap{overflow:auto}button{background:#263a3e;border:1px solid #52716a;border-radius:8px;padding:8px 13px;color:#e5f1ed;cursor:pointer}button:hover{background:#2e484b}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:460px;overflow:auto;font-size:12px}#results[hidden]{display:none}#message{margin:9px 0;font-weight:600}small{color:#b0bebb}
+</style>
+<style>details{border:1px solid #334d4a;border-radius:12px;background:#19262d;padding:16px;margin-top:13px}summary{cursor:pointer;font-size:18px;font-weight:600}details>div,details>pre{margin-top:14px}input[type=search],select{padding:10px;border-radius:7px;background:#203237;color:#e5f1ed;border:1px solid #52716a}#items{width:100%;margin-top:10px}label{display:block;margin-top:12px}</style>
+</head><body><main>
+<h1>ps_inventory_data_exporter Snapshot Inspector <small>v0.1.12</small></h1>
+<p>Open a timestamped JSON export. Runs offline, reads your file locally, and never edits or uploads it. This is an extraction inspector; ranching calculations belong in PSRT.</p>
+<input type="file" id="picker" accept=".json,application/json"><div id="message" role="status">Choose an export to begin.</div>
+<div id="results" hidden>
+<section><h2>Snapshot</h2><div class="cards" id="cards"></div></section>
+<details><summary>Capture checks</summary><div id="checks"></div></details>
+<details><summary>Rat identities and live cage links</summary><div class="table-wrap"><table><thead><tr><th>UniqueId</th><th>PSLI identifier</th><th>Personal / base name</th><th>Saved reference</th><th>Current sources</th><th>Cage UIDs</th><th>Raw/effective tag count</th></tr></thead><tbody id="rats"></tbody></table></div></details>
+<details><summary>Raw inventory item</summary><p>All nine tag slots are retained. A false valueBool does not disable a marker; inspect valueEnabled separately. Browser number previews may round very large 64-bit integers. Preserve the original JSON for exact values.</p><label>Search items <input type="search" id="search" placeholder="PSLI label, name, UniqueId or saved reference"></label><select id="items" aria-label="Inventory items"></select><pre id="raw"></pre></details>
+<details><summary>Inventory graph and source roots</summary><pre id="graph"></pre></details>
+<details><summary>Capture diagnostics and saved-ID sources</summary><pre id="quality"></pre></details>
+</div></main><script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s);let dataset=null,all=[],byId=new Map();
+function personalName(r){const t=r.modifiedState?.CUSTOM_NAME_TAG??r.state?.CUSTOM_NAME_TAG;return t?.valueEnabled!==false&&typeof t?.internalValueString==='string'&&t.internalValueString.trim()?t.internalValueString:r.tags?.CUSTOM_NAME_TAG?.value??r.name;}
+function ratName(r){return r.psliIdentityStatus==='matched'?r.psliName:null;}
+const legacy=new Set(['ps-ranching-telemetry/0.2','ps-ranching-telemetry/0.3-diagnostic','pside/0.3-diagnostic','ps_inventory_data_exporter/0.3-diagnostic']);
+function cell(row,value){const e=document.createElement('td');e.textContent=value==null?'?':String(value);row.append(e)}
+function card(label,value){const e=document.createElement('div');e.className='card';const k=document.createElement('div'),v=document.createElement('div');k.className='k';v.className='v';k.textContent=label;v.textContent=value==null?'Unknown':String(value);e.append(k,v);$('#cards').append(e)}
+function check(ok,message){const e=document.createElement('p');e.className=ok?'good':'warn';e.textContent=(ok?'PASS: ':'REVIEW: ')+message;$('#checks').append(e)}
+function preview(){const r=all.find((r,i)=>String(r.recordId??i)===$('#items').value);$('#raw').textContent=r?JSON.stringify(r,null,2):'No matching record';}
+function selectItems(){const term=$('#search').value.toLowerCase();$('#items').textContent='';all.forEach((r,i)=>{const text=[ratName(r),personalName(r),r.identifier??r.itemId,r.uniqueId,r.saveUuid??r.uuid].join(' ');if(!text.toLowerCase().includes(term))return;const o=document.createElement('option');o.value=String(r.recordId??i);o.textContent=`${ratName(r)||personalName(r)||r.identifier||r.itemId} | UID ${r.uniqueId} | saved # ${r.saveUuid??r.uuid??'?'} | ${r.inventoryDisposition||'legacy'}`;$('#items').append(o)});preview()}
+$('#search').addEventListener('input',selectItems);$('#items').addEventListener('change',preview);
+$('#picker').addEventListener('change',async event=>{
+const file=event.target.files?.[0];if(!file)return;$('#results').hidden=true;$('#message').textContent='Reading '+file.name;
+try{
+const d=JSON.parse(await file.text());const raw=d.schema==='ps_inventory_data_exporter/0.4-raw';if(!raw&&!legacy.has(d.schema))throw Error('Unsupported schema: '+String(d.schema));
+dataset=d;all=Array.isArray(d.inventoryItems)?d.inventoryItems:[];byId=new Map(all.map(r=>[r.recordId,r]));
+const rat=raw?(d.ratRecordIds||[]).map(id=>byId.get(id)).filter(Boolean):(d.ratRecords||[]);
+$('#cards').textContent='';[['Version',d.modVersion],['Slot',d.slotId],['Day',d.gameDay],['Items',d.itemCount],['Rats',rat.length],['Cages',d.counts?.cages],['Cleaner Robots',d.counts?.cleaners],['Historical items',d.counts?.historicalItems],['Captured local',d.exportedLocal],['PSLI names',d.psli?d.psli.matchedCurrentRats+' matched ('+d.psli.status+')':'Not included']].forEach(x=>card(...x));
+$('#checks').textContent='';check(all.length===d.itemCount,'Inventory array matches item count');check(rat.length===d.counts?.rats,'Rat index matches count');
+if(raw){check(d.dataQuality?.captureComplete===true,'Capture completed without reported errors');check(d.dataQuality?.stateDictionariesRead===all.length,'Original tag dictionaries read');check(d.dataQuality?.modifiedStateDictionariesRead===all.length,'Modified tag dictionaries read');check(d.dataQuality?.originalShapesRead===all.length&&d.dataQuality?.modifiedShapesRead===all.length,'Both shapes read for every item');check(d.dataQuality?.savedIdentityReadErrors===0,'Saved-ID sources decoded');check((d.dataQuality?.duplicateLiveUniqueIds||[]).length===0,'No duplicate live unique IDs');check(false,'The exporter cannot certify gameplay correctness; compare capture with the running game');}else check(false,'Legacy diagnostic format: complete raw fields and relationships are not available');
+$('#rats').textContent='';for(const r of rat){const tr=document.createElement('tr');const name=personalName(r);const cage=(r.ancestorCageRecordIds||[]).map(id=>byId.get(id)?.uniqueId??id).join(', ');[r.uniqueId,ratName(r)||r.psliIdentityStatus||'Not included',name,r.saveUuid??r.uuid,(r.inventorySources||[]).join(', '),cage||'unresolved',raw?`${Object.keys(r.state||{}).length} / ${Object.keys(r.modifiedState||{}).length}`:'selected tags only'].forEach(v=>cell(tr,v));$('#rats').append(tr)}
+$('#search').value='';selectItems();$('#graph').textContent=JSON.stringify(raw?{sources:d.inventorySources,nodes:d.inventoryGraph}:d.runtimeInventoryProbe??{},null,2);$('#quality').textContent=JSON.stringify({psli:d.psli,dataQuality:d.dataQuality,savedIdentitySources:d.savedIdentitySources,identitySemantics:d.identitySemantics,capturePolicy:d.capturePolicy},null,2);
+$('#results').hidden=false;document.querySelectorAll('details').forEach(e=>e.open=false);$('#message').textContent='Opened '+file.name+' ('+Math.round(file.size/1024)+' KB).';
+}catch(error){$('#message').textContent='Error: '+error.message;}
+});})();
+</script></body></html>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>ps_inventory_data_exporter</ID>
+  <Name>ps_inventory_data_exporter</Name>
+  <Author>4nub15</Author>
+  <ModVersion>0.1.16</ModVersion>
+  <Description>Probably Stolen Inventory Data Exporter raw inventory snapshots: press Ctrl + L for a read-only, timestamped inventory snapshot. Includes matching rat/fish identifiers from the PS Livestock Identifier registry. Configurable export folder and per-save-slot history. Shows a five-second export notification with the saved folder and filename. Does not edit game saves.</Description>
+  <GameVersions><Version>0.46D</Version></GameVersions>
+  <Prerequisites />
+  <Assemblies><Assembly>ps_inventory_data_exporter.dll</Assembly></Assemblies>
+  <Capabilities><Capability>files</Capability><Capability>reflection-external</Capability></Capabilities>
+</Manifest>

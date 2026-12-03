@@ -1,0 +1,15 @@
+MANUAL BUILD / INSTALL - ps_inventory_data_exporter v0.1.16
+
+Automatic method: just double-click BUILD.cmd.
+
+To build WITHOUT installing, open Command Prompt in this extracted kit:
+    BUILD.cmd -StageOnly
+
+It will still auto-detect Steam libraries or prompt for the game folder.
+Once built, copy everything INSIDE 'MOVE CONTENTS TO MOD FOLDER' to the
+Probably Stolen game root. The installed folder will contain the manifest and DLL.
+
+Optional explicit path:
+    BUILD.cmd "<game root>" -StageOnly
+
+Never place the source files, scripts, or whole zip in the game's Mods folder.

@@ -4,7 +4,7 @@ A free, unofficial, non-commercial collection of community-made webtools, calcul
 
 ## Project status
 
-The repository is currently a private staging workspace. The [Toolbox homepage](docs/index.html), shared navigation, Appraisal Workbench v1.5.2, PS Ranching Tool v1.3.34, PS Aquaponics v0.1.20, PS Wine Tool v0.3.2 and PS Machine Stat Calculator v0.1.11 are present. Remaining projects will be reviewed and imported individually before any public launch. No public releases are available yet.
+The repository is currently a private staging workspace. The [Toolbox homepage](docs/index.html), shared navigation, Appraisal Workbench v1.5.2, PS Ranching Tool v1.3.34, PS Aquaponics v0.1.20, PS Wine Tool v0.3.2 and PS Machine Stat Calculator v0.1.11 are present. PSIDE v0.1.16 source candidate is included; PSLI remains pending review before any public launch. No public releases are available yet.
 
 ## Webtools
 
@@ -25,10 +25,10 @@ The `docs/assets/` directory contains the shared navigation and its seven icons.
 | PS Inventory Data Exporter (PSIDE) | `mods/PSIDE/` |
 | PS Livestock Identifier (PSLI) | `mods/PSLI/` |
 
-Mod installation instructions, compatible game versions and downloadable builds will be provided when individual releases are approved.
+The [Mods page](docs/mods/index.html) links to source and build instructions. PSIDE v0.1.16 targets 0.46D; Windows build and in-game validation remain pending. Install-ready ZIPs will be distributed through GitHub Releases when individually approved. No compiled mod is included yet.
 
 ## Development
 
-See [AGENTS.md](AGENTS.md) for repository development and release rules. All five approved webtools have been imported; both game mods remain pending.
+See [AGENTS.md](AGENTS.md) for repository development and release rules. All five approved webtools and the PSIDE source candidate have been imported; PSLI remains pending.
 
 This is an unofficial community project.
