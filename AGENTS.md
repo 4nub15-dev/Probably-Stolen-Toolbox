@@ -12,8 +12,8 @@ Only the following projects are approved for inclusion in this repository:
 
 Webtools:
 - Appraisal Workbench
-- PS Ranching Tool
 - PS Wine Tool
+- PS Ranching Tool
 - PS Aquaponics
 - PS Machine Stat Calculator
 

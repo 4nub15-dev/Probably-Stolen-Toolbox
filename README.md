@@ -4,16 +4,16 @@ A free, unofficial, non-commercial collection of community-made webtools, calcul
 
 ## Project status
 
-The repository is currently a private staging workspace. The [Toolbox homepage](docs/index.html), shared navigation, Appraisal Workbench v1.5.2, PS Ranching Tool v1.3.34, PS Aquaponics v0.1.20, PS Wine Tool v0.3.2 and PS Machine Stat Calculator v0.1.11 are present. PSIDE v0.1.16 and PSLI v0.4.0 source and user-confirmed working install packages have been prepared. No public releases are available yet.
+The repository is currently a private staging workspace. The [Toolbox homepage](docs/index.html), shared navigation, Appraisal Workbench v1.5.2, PS Wine Tool v0.3.2, PS Ranching Tool v1.3.34, PS Aquaponics v0.1.20 and PS Machine Stat Calculator v0.1.11 are present. PSIDE v0.1.16 and PSLI v0.4.0 source and user-confirmed working install packages have been prepared. No public releases are available yet.
 
 ## Webtools
 
 | Project | Directory |
 | --- | --- |
 | Appraisal Workbench | `docs/appraisal/` |
+| PS Wine Tool | `docs/wine/` |
 | PS Ranching Tool | `docs/ranching/` |
 | PS Aquaponics | `docs/aquaponics/` |
-| PS Wine Tool | `docs/wine/` |
 | PS Machine Stat Calculator | `docs/machine-stats/` |
 
 The `docs/assets/` directory contains the shared navigation and its seven icons. GitHub Pages is not enabled yet.

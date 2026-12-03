@@ -9,9 +9,9 @@
   const routes = [
     ['home', 'Home', 'index.html', true],
     ['appraisal', 'Appraisal', 'appraisal/index.html', true],
+    ['wine', 'Wine', 'wine/index.html', true],
     ['ranching', 'Ranching', 'ranching/index.html', true],
     ['aquaponics', 'Aquaponics', 'aquaponics/index.html', true],
-    ['wine', 'Wine', 'wine/index.html', true],
     ['machines', 'Machines', 'machine-stats/index.html', true],
     ['mods', 'Mods', 'mods/index.html', true]
   ];

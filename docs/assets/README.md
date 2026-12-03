@@ -1,6 +1,6 @@
 # Shared Toolbox navigation
 
-Load the classic deferred script from the local assets directory and insert the `ps-toolbox-nav` element with its page attribute (home, appraisal, ranching, aquaponics, wine, machines, mods). Example for an individual webtool:
+Load the classic deferred script from the local assets directory and insert the `ps-toolbox-nav` element with its page attribute (home, appraisal, wine, ranching, aquaponics, machines, mods). Example for an individual webtool:
 
 ```html
 <ps-toolbox-nav page="appraisal"></ps-toolbox-nav>
@@ -15,9 +15,9 @@ The component uses local PNG files, resolves routes relative to its own script, 
 |---|---|
 | Home | 4nub's supplied Wolfy logo, resized to 64px and optimized for the header |
 | Appraisal | Original magnifier sprite |
+| Wine | Master Vintage finished bottle artwork used by PS Wine Tool v0.3.2 |
 | Ranching | Original animal_cage sprite |
 | Aquaponics | Original ras_full sprite |
-| Wine | Master Vintage finished bottle artwork used by PS Wine Tool v0.3.2 |
 | Machines | Original purifier sprite (Items/items_tool2) |
 | Mods | Original module_red_2 sprite |
 
