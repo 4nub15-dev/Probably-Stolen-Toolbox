@@ -14,7 +14,7 @@ Unreleased source. Builds and tests have not been run.
 - Added fish API definitions to the existing test doubles for source compatibility.
 
 Assembly inspection used the installed Assembly-CSharp.dll in
-S:/SteamLibrary/steamapps/common/Probably Stolen/Probably Stolen_Data/Managed.
+<game root>/Probably Stolen_Data/Managed.
 Relevant owning methods are FishSpecies static initialization,
 MachineRAS.CreateRAS/GetTankGrid, AquacultureHelper.TickTank/TryBreed/HatchRoe/
 GrowFry/AgeOneDay, and TagState.GetString. The original game callback runs once

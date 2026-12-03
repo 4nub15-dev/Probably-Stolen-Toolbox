@@ -25,7 +25,7 @@ The `docs/assets/` directory contains the shared navigation and its seven icons.
 | PS Inventory Data Exporter (PSIDE) | `mods/PSIDE/` |
 | PS Livestock Identifier (PSLI) | `mods/PSLI/` |
 
-The [Mods page](docs/mods/index.html) links to source and build instructions. Both mod manifests target 0.46D. The maintainer confirmed both versions work in game and supplied standalone install ZIPs. Verified packages are archived privately, ready for GitHub Release attachment. GitHub Releases are not yet created or published; compiled binaries are not tracked in source.
+The [Mods page](docs/mods/index.html) links to source and build instructions. Both mod manifests target 0.46D. The maintainer confirmed both versions work in game and supplied standalone install ZIPs. Verified packages are archived privately and attached to two verified GitHub Release drafts. Neither release is published; compiled binaries are not tracked in source.
 
 ## Development
 

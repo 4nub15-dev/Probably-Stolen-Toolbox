@@ -32,4 +32,4 @@ Free, unofficial community mod.
 
 ## Prepared release asset
 
-`PS_Livestock_Identifier-0.4.0.zip` (23060 bytes), SHA-256 `4086267826457945fa81cbf68a9754cec66fad3ceca8e0f45f67a063b627b28d`. Contains only the install payload under `Mods/`. Planned release tag: `psli-v0.4.0`. Awaiting attachment and publication approval.
+`PS_Livestock_Identifier-0.4.0.zip` (23060 bytes), SHA-256 `4086267826457945fa81cbf68a9754cec66fad3ceca8e0f45f67a063b627b28d`. Contains only the install payload under `Mods/`. Planned release tag: `psli-v0.4.0`. Attached to the verified GitHub Release draft; publication pending.

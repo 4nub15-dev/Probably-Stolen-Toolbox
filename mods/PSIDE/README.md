@@ -30,4 +30,4 @@ See CHANGELOG.md and README-FIRST.txt for source-kit history. This is an unoffic
 
 ## Prepared release asset
 
-`ps_inventory_data_exporter-0.1.16.zip` (28206 bytes), SHA-256 `3afb901d8fdfa98bdac713ee78e4cc66fdb2471b8db2716feea34b1854d19dac`. Contains only the install payload under `Mods/`. Planned release tag: `pside-v0.1.16`. Awaiting attachment and publication approval.
+`ps_inventory_data_exporter-0.1.16.zip` (28206 bytes), SHA-256 `3afb901d8fdfa98bdac713ee78e4cc66fdb2471b8db2716feea34b1854d19dac`. Contains only the install payload under `Mods/`. Planned release tag: `pside-v0.1.16`. Attached to the verified GitHub Release draft; publication pending.
