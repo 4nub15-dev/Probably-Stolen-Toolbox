@@ -4,7 +4,7 @@ A free, unofficial, non-commercial collection of community-made webtools, calcul
 
 ## Project status
 
-The repository is currently a private staging workspace. The [Toolbox homepage](docs/index.html), shared navigation, Appraisal Workbench v1.5.2, PS Wine Tool v0.3.2, PS Ranching Tool v1.3.34, PS Aquaponics v0.1.20 and PS Machine Stat Calculator v0.1.11 are present. PSIDE v0.1.16 and PSLI v0.4.0 source and user-confirmed working install packages have been prepared. No public releases are available yet.
+The repository hosts the public Toolbox. The [Toolbox homepage](docs/index.html), shared navigation, Appraisal Workbench v1.5.2, PS Wine Tool v0.3.2, PS Ranching Tool v1.3.34, PS Aquaponics v0.1.20 and PS Machine Stat Calculator v0.1.11 are present. PSIDE v0.1.17 restores complete aquaculture capture; PSLI v0.4.0 remains unchanged. Install packages are distributed through GitHub Releases.
 
 ## Webtools
 
@@ -16,7 +16,7 @@ The repository is currently a private staging workspace. The [Toolbox homepage](
 | PS Aquaponics | `docs/aquaponics/` |
 | PS Machine Stat Calculator | `docs/machine-stats/` |
 
-The `docs/assets/` directory contains the shared navigation and its seven icons. GitHub Pages is not enabled yet.
+The `docs/assets/` directory contains the shared navigation and its seven icons. GitHub Pages hosts the Toolbox.
 
 ## Game mods
 
@@ -25,7 +25,7 @@ The `docs/assets/` directory contains the shared navigation and its seven icons.
 | PS Inventory Data Exporter (PSIDE) | `mods/PSIDE/` |
 | PS Livestock Identifier (PSLI) | `mods/PSLI/` |
 
-The [Mods page](docs/mods/index.html) links to source and build instructions. Both mod manifests target 0.46D. The maintainer confirmed both versions work in game and supplied standalone install ZIPs. Verified packages are archived privately and attached to two verified GitHub Release drafts. Neither release is published; compiled binaries are not tracked in source.
+The [Mods page](docs/mods/index.html) links to source and build instructions. Both mod manifests target 0.46D. The maintainer confirmed PSIDE v0.1.17 exports and all three dependent webtool imports, and PSLI v0.4.0 was previously confirmed working. Compiled binaries are distributed through Releases, not tracked in source.
 
 ## Development
 

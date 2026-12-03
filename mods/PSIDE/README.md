@@ -1,6 +1,6 @@
 # PS Inventory Data Exporter (PSIDE) v0.1.17
 
-A manual, read-only inventory snapshot exporter for Probably Stolen and compatible Toolbox webtools. Full aquaculture capture is restored while retaining the five-second export notification. A fresh v0.1.17 export was verified; replacement install ZIP pending.
+A manual, read-only inventory snapshot exporter for Probably Stolen and compatible Toolbox webtools. Full aquaculture capture is restored while retaining the five-second export notification. A fresh v0.1.17 export was verified, including the restored aquaculture context. Download the installation ZIP from GitHub Releases.
 
 ## Compatibility and use
 
@@ -24,8 +24,12 @@ To remove, disable the mod and close the game. Back up the mod's existing export
 
 ## Verification and provenance
 
-A fresh v0.1.17 export was generated on game build 0.46D on December 3. Raw capture and aquaculture context are complete with no errors; Aquaponics v0.1.20 displays conditional forecasts again. Ranching and Wine importer checks and the sanitized distribution build remain pending. The old v0.1.16 release omits full aquaculture context. The production source is recovered from the tested source; existing public test fixtures remain sanitized.
+A fresh v0.1.17 export was generated on game build 0.46D on December 3. Raw capture and aquaculture context are complete with no errors; Aquaponics v0.1.20 displays conditional forecasts again. The maintainer also confirmed Ranching and Wine imports work. The separately compiled distribution ZIP was inspected for expected components, matching manifest, archive integrity and detectable personal build paths. Exact binary/source equivalence was not independently established. The old v0.1.16 release omits full aquaculture context. The production source is recovered from the tested source; existing public test fixtures remain sanitized.
 
 For distribution, compile Release with DebugType=None and DebugSymbols=false against the locally installed game's Managed assemblies. Inspect the actual DLL for embedded local paths before packaging. No PDBs, game assemblies, settings or exports belong in the ZIP. No Steam account authentication is required by the mod.
 
 See CHANGELOG.md and docs/AQUACULTURE-INPUTS-v1.md. This is an unofficial, free community mod.
+
+## Distribution package
+
+`ps_inventory_data_exporter-0.1.17.zip` (35,459 bytes), SHA-256 `07389680d8ff63e71fb5bb86205da06493f60395cdaf7b46bcbebf819658ccf7`. [Release](https://github.com/4nub15-dev/Probably-Stolen-Toolbox/releases/tag/pside-v0.1.17).
