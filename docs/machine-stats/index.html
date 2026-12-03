@@ -1,0 +1,806 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>PS Machine Stat Calculator v0.1.11</title>
+<style>
+:root{--bg:#0d161b;--panel:#182830;--panel2:#14232a;--line:#36515a;--text:#eaf3f0;--muted:#b9cecb;--accent:#95e0c4;--amber:#e8c58d;--cool:#aacde9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0 0,#1b3536,transparent 52%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}header,main{max-width:1500px;margin:auto}header{padding:24px 22px 17px;border-bottom:1px solid #3a5359}main{padding:22px 22px 40px}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.7vw,43px);letter-spacing:-.04em;line-height:1.18}h2{font-size:19px;letter-spacing:-.01em;margin-bottom:7px}h3{font-size:15px}button,select,input{font:inherit}label{display:block;color:#c5dbd7;font-weight:700;font-size:13px;margin-bottom:7px}select,input[type=number]{border:1px solid #53737b;border-radius:8px;background:#0d1f27;color:var(--text);padding:10px 12px;min-width:0;width:100%;outline-offset:3px}input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent)}input[type=checkbox]{accent-color:#90e0c2;width:19px;height:19px;flex-shrink:0;cursor:pointer}button{background:#284a4b;border:1px solid #6c9a90;color:var(--text);border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}button:hover{background:#355c59}button:disabled{opacity:.4;cursor:not-allowed}.sub{font-size:14px;color:var(--muted);margin-top:7px}.eyebrow{font-size:11px;letter-spacing:.15em;font-weight:800;text-transform:uppercase;color:var(--accent);margin-bottom:7px}.heading-row{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}.version{border:1px solid #537a72;background:#1b3a38;border-radius:99px;padding:6px 11px;color:#bdebd6;font-size:12px;font-weight:750}.layout{display:grid;grid-template-columns:minmax(330px,.92fr) minmax(410px,1.2fr);gap:18px;align-items:start}.card{background:linear-gradient(150deg,#1a2e33,#15232b);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 10px 25px #0002}.card+.card{margin-top:16px}.select-machine{display:flex;gap:13px;align-items:center;margin:8px 0 18px}.machine-art{width:79px;height:88px;object-fit:contain;image-rendering:pixelated;border:1px solid #3c575d;background:#10222a;border-radius:10px;padding:5px}.machine-field{flex:1;min-width:0}.stat-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.stat-head small{color:var(--muted)}.stat-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:11px 0 13px}.stat-inputs input{font-size:20px;font-weight:800;letter-spacing:-.025em;padding:11px 8px}.stat-inputs label{font-size:12px;line-height:1.25;min-height:29px}.stat-inputs .pct{display:block;text-align:center;font-size:11px;color:#b7cfce;margin-top:3px}.stat-hint{font-size:12px;color:#bed0cf;border-top:1px solid #385159;padding:12px 0 1px;line-height:1.55}.stat-hint p{margin:0 0 8px}.stat-hint strong{color:#97dfc3}.breakdown{grid-column:1/-1;border:1px solid #3e5b5d;border-radius:9px;padding:9px 11px;margin-top:8px}.breakdown summary{cursor:pointer;font-size:13px;font-weight:700;color:#bdebd6}.breakdown .scenario-fields{margin-top:12px}.breakdown p{margin:8px 0}.scenario-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.scenario-field small{font-size:11px;display:block;color:#aec7c1;line-height:1.4;margin-top:5px}.scenario-field select,.scenario-field input{width:100%}.scenario-card[hidden]{display:none}@media(max-width:550px){.scenario-fields{grid-template-columns:1fr}}.section-head{display:flex;align-items:start;justify-content:space-between;gap:9px;margin-bottom:12px}.small{color:var(--muted);font-size:12px}.mod-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#102127;border:1px solid #3e5b5d;border-radius:10px;padding:10px 12px;margin:8px 0}.mod-row.checked{border-color:#72bc9f;background:#1b3a35}.mod-label{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;cursor:pointer}.mod-label strong,.aux-label strong{font-size:13px;display:block}.mod-label small,.aux-label small{display:block;color:#aebfbf;font-size:11px;line-height:1.35;margin-top:4px}.mod-qty{display:flex;align-items:center;gap:5px;flex-shrink:0}.mod-qty input{width:63px;text-align:center;padding:6px;font-size:14px}.mod-qty input:disabled{opacity:.45}.mod-single{color:#a8b7b6;font-size:11px}.hint-banner{background:#39403555;border-left:3px solid #cab77b;padding:10px 12px;color:#dacfb2;border-radius:4px;font-size:12px;line-height:1.5}.button-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.results-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.m-badge{background:#173c35;border:1px solid #467f6a;color:#bdeccc;border-radius:20px;font-size:11px;font-weight:700;padding:5px 8px}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}.result{padding:13px 14px;background:#0c1e24;border:1px solid #365457;border-radius:11px;min-width:0}.result .name{color:#c3d2d0;font-size:12px;font-weight:700;line-height:1.35;min-height:33px}.result .value{font-size:clamp(20px,2.1vw,30px);font-weight:800;letter-spacing:-.03em;color:#a0e8c8;margin:5px 0 0;overflow-wrap:anywhere}.result .unit{font-size:12px;font-weight:650;color:#b7dad2;margin-left:5px;letter-spacing:0}.result .base{color:#bacac8;font-size:12px;margin:3px 0}.result .explain{font-size:12px;line-height:1.5;color:#a9c1bf;margin-top:9px}.result .delta{color:#e4c38f;font-size:11px;margin-left:5px}.result.span{grid-column:1/-1}.conditional{color:#f1ca8d}.detail-list{display:grid;gap:9px;margin-top:12px}.detail{background:#102126;border-left:3px solid #6f9a8d;border-radius:5px;padding:10px 12px;color:#c5d6d2;font-size:13px}.detail.bonus{border-color:#9edbb3}.detail.important{border-color:#dabc79}.notice{font-size:13px;color:#f0c58d;margin-top:10px}.footer-card{margin-top:18px}.footer-card h3{margin-bottom:9px}.footer-card p{font-size:13px;color:#bfd1ce;line-height:1.6;margin-bottom:10px}.footlinks{display:flex;gap:12px;flex-wrap:wrap}a{color:#9bdcd3;text-decoration:underline;text-underline-offset:3px}.footlinks a{font-size:13px}.empty{color:#aec5c5;font-size:13px;padding:10px;background:#11222b;border-radius:9px}.error{padding:12px;background:#543b34;border:1px solid #ca7e6f;border-radius:8px;color:#ffd6c9;font-size:13px;margin-top:9px}.error[hidden]{display:none}.sources a{font-size:12px}.micro-note{color:#a9c6ba;font-size:12px;margin-top:10px}
+@media(max-width:960px){.layout{grid-template-columns:1fr}}@media(max-width:500px){main,header{padding-left:12px;padding-right:12px}.card{padding:13px}.stat-inputs{gap:5px}.stat-inputs input{font-size:18px;padding:7px 4px}.result-grid{grid-template-columns:1fr}.result .name{min-height:0}}
+
+/* PSMSC v0.1.11: compact saved machine presets and clearer values */
+.preset-panel{border:1px solid #3c6060;background:#102429;border-radius:10px;padding:12px;margin:-3px 0 16px}
+.preset-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.preset-title strong{font-size:13px}.preset-title small{font-size:11px;color:var(--muted)}
+.preset-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.preset-slot{padding:7px 5px;background:#183238;border:1px solid #44646a;min-height:43px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;font-size:12px;font-weight:700}
+.preset-slot small{color:#adc9c1;display:block;font-size:10px;font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.preset-slot.selected{background:#28584c;border-color:#a0edcf;box-shadow:inset 0 0 0 1px #a0edcf}
+.preset-slot.empty{border-style:dashed}.preset-actions,.preset-backup{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.preset-actions button,.preset-backup button{font-size:12px;padding:7px 9px}.preset-backup button{background:#1e353e;border-color:#56737b}
+.preset-status{font-size:11px;line-height:1.5;color:#b7cfc9;margin-top:8px}
+.result .value{font-variant-numeric:tabular-nums}.scenario-field input{font-variant-numeric:tabular-nums}
+@media(min-width:1250px){.preset-slots{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:430px){.preset-actions button{flex:1 1 42%}.preset-backup button{flex:1}}
+
+/* v0.1.11: Hydroponic cards and water composition editor */
+@media(min-width:1201px){.layout:has(#scenarioCard:not([hidden])){grid-template-columns:minmax(680px,1.4fr) minmax(355px,.9fr)}}
+@media(max-width:1200px){.layout:has(#scenarioCard:not([hidden])){grid-template-columns:1fr}}
+.hydro-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.hydro-card{border:1px solid #3e6765;background:#10252c;padding:14px;border-radius:11px;min-width:0}
+.hydro-card h3{font-size:16px;color:#bcebdc;margin:0 0 6px}.hydro-card .scenario-fields{grid-template-columns:1fr 1fr;gap:10px}
+.hydro-card .scenario-field{min-width:0}.water-controls{display:grid;gap:10px}
+.water-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:10px}
+.water-switch{display:flex;gap:5px;background:#0b1c23;border:1px solid #3c6968;padding:3px;border-radius:9px}
+.water-switch button{flex:1;padding:6px;border:0;background:transparent;font-size:12px}.water-switch button.active{background:#37766a;color:#fff}
+.water-row{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:9px;align-items:center;padding:6px 0;border-bottom:1px solid #345055}
+.water-row label{margin:0}.water-row small{display:block;color:#b4cec8;font-size:11px;font-weight:400;margin-top:2px}
+.water-row input{text-align:right;padding:7px}.water-total{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:9px 0}
+.water-warning{color:#f6d19b;font-size:12px;border-left:3px solid #d6a560;padding:8px 10px;background:#58422135}
+.water-warning.good{color:#a1e8c6;border-color:#68bd96;background:#1c4d3835}
+.hydro-empty{color:#bacdc8;font-size:12px;margin-top:5px}
+@media(max-width:1250px){.hydro-cards{grid-template-columns:1fr}}@media(max-width:550px){.hydro-card .scenario-fields,.water-toolbar{grid-template-columns:1fr}}
+
+/* v0.1.11 readability and information hierarchy */
+body{font-size:16px;line-height:1.52}
+.card{padding:20px}.small,.micro-note,.scenario-field small,.detail,.mod-label small,.aux-label small,.result .explain,.result .base,.stat-hint,.preset-status{font-size:13px;line-height:1.5}
+label,.mod-label strong,.aux-label strong{font-size:14px}.result .name{font-size:14px;min-height:0}
+.hydro-card{padding:17px}.hydro-card h3{font-size:18px}.hydro-card .scenario-fields{gap:13px}
+.hydro-card .scenario-field label{margin-bottom:5px}.water-row{padding:9px 0}.water-row small{font-size:12px}
+.hydro-group-title{grid-column:1/-1;color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.02em;margin-top:4px;border-bottom:1px solid #35585a;padding-bottom:5px}
+.hydro-group-full{grid-column:1/-1}.trait-details{border:1px solid #3a6060;border-radius:9px;padding:9px 11px;background:#112b30}
+.trait-details>summary{font-weight:750;color:#bcebdc;cursor:pointer;font-size:14px}
+.trait-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.trait-help{display:inline-block;font-size:13px;color:#b8dad4;margin-left:5px;cursor:help}
+.purity-head{background:#16363b;border:1px solid #507d77;padding:10px 12px;border-radius:9px;display:flex;align-items:center;justify-content:space-between}
+.purity-head strong{font-size:23px;color:#9be4cd;font-variant-numeric:tabular-nums}
+.mix-track{display:flex;height:15px;background:#30444a;border-radius:99px;overflow:hidden;border:1px solid #52716c}
+.mix-track>span{display:block;min-width:0;flex-shrink:0}
+.mix-legend{display:flex;gap:9px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:#c1d9d3}
+.mix-legend span{display:inline-flex;gap:5px;align-items:center}
+.mix-legend i{display:inline-block;width:9px;height:9px;border-radius:2px}
+.summary-three{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.summary-stat{border:1px solid #4f8b7e;background:#12352f;border-radius:11px;padding:14px;min-width:0}
+.summary-stat .summary-label{font-size:13px;color:#c5dfd7;font-weight:750}
+.summary-stat .summary-value{font-size:clamp(23px,2.6vw,36px);font-weight:800;line-height:1.3;color:#a6efcd;margin-top:5px}
+.summary-stat .summary-value small{font-size:13px;color:#bdd9d1}
+.summary-stat .summary-note{font-size:12px;color:#b5d2c9;margin-top:4px}
+.result-breakdown{grid-column:1/-1;border:1px solid #3b5f60;border-radius:10px;padding:12px;background:#10272d}
+.result-breakdown>summary{cursor:pointer;font-weight:800;color:#bdebd6;font-size:14px}
+.result-breakdown .result-grid{margin-top:12px}
+.expandable-card>summary{font-size:18px;font-weight:800;cursor:pointer;color:var(--text)}
+.expandable-card>summary small{font-size:13px;color:var(--muted);font-weight:500;margin-left:8px}
+.expandable-card .section-inner{margin-top:14px}
+@media(max-width:550px){.summary-three{grid-template-columns:1fr}.trait-grid{grid-template-columns:1fr}}
+/* v0.1.11 practical results: remove repetitive explanations and prioritize plant outcomes */
+.summary-three{gap:10px}
+.summary-stat{padding:12px 14px}
+.growth-panel{grid-column:1/-1;border:1px solid #436e68;background:#102a30;border-radius:11px;padding:14px}
+.growth-panel .growth-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:750}
+.growth-track{margin-top:9px;height:15px;border-radius:99px;background:#30434b;overflow:hidden;border:1px solid #4b746f}
+.growth-track>span{height:100%;background:#77caaa;display:block}
+.growth-caption{color:#b9d4cc;font-size:13px;margin-top:7px}
+.harvest-breakdown{grid-column:1/-1;padding:12px 14px;border:1px solid #3f6760;background:#12302f;border-radius:10px;font-size:14px}
+.harvest-breakdown strong{color:#b4efce}
+.compact-panel{grid-column:1/-1;border:1px solid #3b5f60;border-radius:10px;background:#10272d;padding:12px}
+.compact-panel h3{font-size:16px;color:#bcebdc;margin-bottom:7px}
+.compact-table{width:100%;border-collapse:collapse;font-size:13px}
+.compact-table th{color:#b8d6ce;text-align:left;font-size:12px}
+.compact-table td,.compact-table th{border-bottom:1px solid #345056;padding:7px 5px}
+.compact-table td:not(:first-child),.compact-table th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.compact-table tr:last-child td{border-bottom:0}
+.compact-table .muted{color:#a9beb9}
+.result-breakdown .result-grid{display:none}
+.quick-help{color:#a9c9c2;font-size:12px}
+.hydro-card .trait-details>summary{font-size:14px}
+@media(max-width:550px){.compact-table{font-size:12px}}
+/* v0.1.11: Evaporator results use a compact, input-driven breakdown. */
+.evap-overview{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.evap-overview .summary-stat{padding:12px}
+.evap-overview .summary-stat .summary-value{font-size:clamp(22px,2.2vw,32px)}
+.evap-overview .summary-note{font-size:12px}
+.evap-footnote{grid-column:1/-1;color:#adcac3;font-size:12px}
+@media(max-width:550px){.evap-overview{grid-template-columns:1fr}}
+</style><style>
+/* Optional shared Toolbox header; standalone tool remains usable without assets. */
+ps-toolbox-nav { display:block; }
+ps-toolbox-nav:not(:defined) { display:none; }
+</style>
+<script src="../assets/toolbox-nav.js" defer></script>
+</head><body>
+<ps-toolbox-nav page="machines"></ps-toolbox-nav>
+<header><div class="heading-row"><div><div class="eyebrow">Probably Stolen / Machine tools</div><h1>Machine Stat Calculator</h1><p class="sub">Final stats in, useful machine numbers out. No chip layout required.</p></div><div class="version">PSMSC v0.1.11</div></div></header>
+<main><div class="layout">
+<div>
+<section class="card"><h2>Machine configuration</h2><div class="select-machine"><img id="machineArt" class="machine-art" alt=""/><div class="machine-field"><label for="machine">Machine</label><select id="machine"></select></div></div>
+<div class="preset-panel" id="presetPanel"><div class="preset-title"><strong>Saved machine presets</strong><small>6 slots per machine · stored in this browser</small></div><div id="presetSlots" class="preset-slots" role="group" aria-label="Preset slots"></div><div class="preset-actions"><button type="button" id="presetLoad">Load</button><button type="button" id="presetSave">Save to slot</button><button type="button" id="presetRename">Rename</button><button type="button" id="presetDelete">Delete</button></div><div class="preset-backup"><button type="button" id="presetsExport">Export presets JSON</button><button type="button" id="presetsImport">Import presets JSON</button><input id="presetFile" type="file" accept=".json,application/json" hidden></div><div id="presetStatus" class="preset-status" role="status" aria-live="polite">Choose a slot. Loading never changes the saved copy.</div></div>
+<div class="stat-head"><h3>Installed machine stats</h3><small>Click a field to enable wheel adjustments</small></div>
+<div class="stat-inputs"><div><label for="performance">Performance</label><input id="performance" type="number" step="1" value="0"><span class="pct">%</span></div><div><label for="efficiency">Efficiency</label><input id="efficiency" type="number" step="1" value="0"><span class="pct">%</span></div><div><label for="quality">Quality</label><input id="quality" type="number" step="1" value="0"><span class="pct">%</span></div></div>
+<div id="statsHelp" class="stat-hint"></div><div id="error" class="error" hidden></div><div class="button-row"><button id="reset" type="button">Reset this machine</button><button id="copy" type="button">Copy result summary</button></div>
+</section>
+<section class="card scenario-card" id="scenarioCard" hidden><h2>Treatment settings</h2><p class="small">Enter the job or liquid you want to model. Leave fields blank when unknown.</p><div class="scenario-fields" id="scenarioFields"></div></section>
+<details class="card expandable-card" id="moduleCard"><summary>Specialist modules <small id="moduleCount">0 enabled</small></summary><div class="section-inner"><p class="small">Check installed modules; enter quantity only where the effect stacks.</p><div id="modules"></div><p class="hint-banner">The P / E / Q totals already include specialist module stat penalties or bonuses. Checking modules here adds only their unique effect. It never changes those entered totals again.</p></div></details>
+</div>
+<div><section class="card"><div class="results-head"><h2>Calculated results</h2><span class="m-badge">Reference mechanics: 0.46D</span></div><p class="small">Unmodified base → your entered final stats. Numbers are per eligible action unless otherwise labelled.</p><div id="metrics" class="result-grid"></div><p id="resultWarning" class="notice" hidden></p></section><details class="card expandable-card" id="calculationDetails"><summary>Calculation details &amp; specialist mechanics</summary><div class="section-inner detail-list" id="details"></div></details><section class="card sources"><h2>Calculation sources &amp; limits</h2><p class="small">Documented using community static analysis of the game implementation. This has not been cross-checked against the user's installed game version; the calculator is not an in-game simulator.</p><p id="refLink"></p><p class="micro-note">Detailed seeded harvests, ingredient chemistry and random outcomes belong in separate specialised tools. Conditional work targets and sample volumes can be entered above. Unavailable inputs never become made-up numbers.</p></section></div>
+</div>
+<section class="card footer-card"><h3>Designed for the future PS Toolbox</h3><p>PSMSC remains a standalone offline file with its own version, tested calculation engine and independent saved settings. The Chip Workbench stays separate. Both can eventually share navigation and verified machine formulas without combining their layouts or data.</p></section></main>
+<script>window.PSMSC_MACHINE_ART={"Alarme":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADmklEQVRoBe1Zz2sUMRROVQqitVoRhPW0CLUiIrj0Zk/i0T/WY/GkN6kgIlRB9uSCICpYRCg9ON+03+zLy8uP2R1nHWigJHl5P74veckk2zXn3MXqb7DlwmCRnwE/J7DqFRz8ClyyZnBnPDmx5IvIDqcHXgzpG2Oyn/OvfUHfcw4BHO4+m6DZTdl33mR4vqux+7vb7ur1jbJYlb4msVZZNsdo5+DPYM2mX+rWaHzHAwr55tZmOYHK+s3+gZMkBr8HVk6gOH28tZt3gj3AoZ0HYzaz9eGHaaNDOylrBqsGxyFDCsm+1NPtmD+TABwzb7WjXF/bIe+/zX7UZk+f77mXL141LiCX/WYg0tB7CGpBCmkAEV/FYulPgiWpYkeVovRFO3MFODj7/JXN1vXo7u2oDcE/evLQBBU1NAaCFaDOMuDhI2bfJXjEiRLAYNeF4G+NtpaeeWLrlQCCIm26LMk90GUg+Gqb81wx2B7/OUblfYXR75WAdYoAhFUIPlgxdR/qlYAF1JJJ8DnSve8BC7Als9INJ5u8yMHuvyWgZ94C3zsBpoY14ylZyi66B/DwwN170QJ7PYvwlQIjY2m9+iGkNjD0oymE4N7rSXrPtGPgM2bZYfjVT9BgBZBrvMdwBiURrEquTzsg0jMZHItZ2M69e/0+quURmO/wyQlJwFICKukzmgVe+6Juqk6R9gjACd/FMpC+mOX6Fhh5LB79/F2rbNy4YqkGMmCx3gJQ9AgQvPaQSxk9ru2ty9u9x9vBymo72Y+R8AhIA9mWqwF5ri9trTZmXvuw9LTMsikjoB42i6RQ27TR4GP9IgI6RXL9WDCdNnoiaCcPEMpitUlAL1XbvhVMp00MPGwxVkoiIKDBwpEOluqXBrZI5mRMQ6kXEJCDbAMUjjH9EeM45P8SOOJY4CEvIgBFrgxryJYp2Eexu1abyfB+3AUgfAvWL6832HCGs3AV2GcNMBYxfomlD9qwlh+olA/o198T9SbwVkB+yOAMAPBHAJDJE4ggrMAcy9UpW06AvEro/ecRQLCPbz85fuIB3CKRA9XFuASfIhlcpwmeIDj77PdRE3ydMtWqp0qwAillPWadDHIC+FOI1pM62ifBy8uf1pF9cxPrU4B5p+XSkQb56/tR/QDHvrp2M/8vJJCCD9jFDgXgmF/5T6MHBCBGUAmORloudXSbNpC3tYvpS5+MZxLg4BDqYBMPAbTEeE5AzsYq2oNfgb+24egF/aD/tgAAAABJRU5ErkJggg==","Blender":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAENUlEQVRoBe1ZTUhVQRQeIywLi4igsIU9JBBatLBWIQQRtonaBFHgJhetwtqHtIogo00tbCMUQZukTSFBEK3KoEVghbxcKAUSUVKWi8hvXp/NG86Zn3ufVtiAb37OnHO+b87M3HuPTcaYpoW/f7asLou8s9L1o4yN8erYqjL62QR8wL1nj5Xxb4YHTd0C5BLC9knaQgROwOMvqxb4dHXKHDjcXYjEw3uPTVtlu9Xt3FWx9fDgHVunEokS8IH7SAECJZdETC+VSJAAwHPFfeBun2C4mq5MaiNqKCmkQSQUDfUApYLnVgIgAkNbK+4cV1ebjwXkLpDmiIc4FbxvcPbjF/Pq+WvTumm9L7J9yFE0uRUKPyCBwy5FQo2AYCc4RHDBSb+EOXNj9lQCd4fvB3URfm0LSAD9MZ6XkB0C0PxALh5ibKG2jq0GTi9fOUM75smLN7ZNg7z6FicUbITsYSGx5aYn3ouHWTwDLo6BCzdsd+D8KbNv907bhsNGgYdB2CIJ62Dhhzcb+1odJUDFoZsPbLPvZI+9bVCzMDLsF6lxO0lEYrbULbRhc6vV5Y3BPYtBOGPfJRJyRpKMIvtcedcmfaDGNv78YVbcPpCLEcB11Wl+v6SRBBT8wsj441qfgDW5O459jyJdn5yn3kJUAnsaotJy1PRJHJpPMQKcXKc8Wntr3Huwi+IlqZ+Ojlm7db4DnoIEfD2cCzqAjOfAn5fbp02sOnwg6qkliwCM8nDDGcOc6kybR5uaPDSeRQCHmU9UOP329XvIdiEZfOREQD3Ehbz/AaWVRyD0TCgbgCK2V14Eyq5yo/X/R6DRK5prL+s5IBk/fvqINJw8dvv6SPJcaWI2AS0V8mlySrKvjm1sryW0/AVI/ZChYfF7gELUTGlo+aFc4K5ttEnEH1+WxFZZ8AStkYB8yRNbBLFUdSyxJW4hbBvtvd/NrLW3tpgtO7aVwj7z9p2ZnJ2zNvB67n9a0jheuaVvBPUQa1kHd3zi0TMDACi5RKgHXfdicO1DxsJvBvZZqxHA6/LR3kOcp9YgUaZ07N8TVUduSPuwDz6JcUcji8BMguQJAFJA+LqperHnRDAC+GBZu26N9Y1okAhTIj6oRvXh51z/VWuOGLQIJBMgODfVyLFGEOLiEDhtN5yA+86OW8NPbJEMAREIx9lnjTyRe7Pxk5XyGAH1FqKBWK0ltnISWDEfIXnwEIcU/xaZGAE8MJBabG5pjuJs65kxJyp95tK1kbqckaaIB6Sro81zx7UDjDlqBEBifm7etaO2b1WHFmXdF/tt263RZp8TXR2OSTUwSE9gzhVvIQpR822UySf/ELtztaelO0d6RZEOMXNDIfCwGyVA5ySC/9y4pWx60QUPu8z2xYATQzIBKpAI+iRTlATBEzRspgLHXJRsAjW12q9Lxh3PbeeCdu2XIuAa+lPtn1mJ6z9r77u8AAAAAElFTkSuQmCC","ChemFinisher":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADtElEQVRoBdVaMYsUMRSeXWxEVtTzRL0FdRX0QO4KD7HTShArK0sRf4C1v8DaHyBiaSXYCGJlJbIWgnAKuirsqqirxx3iVqf3xf2Gl2ySSWYme2xgLnnv5X15X14yM5m9RpZlja1rZktzZiMfB74jhMBiZ2UzpF+qPqu9rnOigwggsPbNq6ni8+L27zzw2oMJmCidQ4dzVe/L57wNPWRpz42iIX2EOrqJDaw2cdEy2Vw5Gg1eh0Oz+9EJg6WlZeDsxRVn5+c/fzhtdRh29ocazJ/2nJJdMb140lV2jYCG4BHO7dvvsZY0CUxOliIl9DZkbXcvnu7Y+mi6JMFrI2RZ0RgyTo2AgaOJZoo1YwIhdLxgAogxFDQBHydk8B5YXjrpBElhCB1Py8Dq616KWGrHlHFqGZCbo+qocpCqWD5/jcDTR898fYNtG79+Z1euXcpSkXjz8m0ei7aEcm0NjYf3H9eAMglhrhItA5i50YWlSa9IzejTINvzYZhhppCJOos5MRqB1t5dWevV+8rjYSLWjs0pEnUtSxkUsJvDDaXSCMhOVdvIAAYaHVnQoA6020o231bl2+m3fl/1QV+2CcLsro8VXgKDd1/p560XThy02kGitTbSbH/HGfbleX7sgb5sEwTZlcVJIDR4gKGviwQHi8Gjj6xd+FYCHOz63dsK496NW6qmDAE6ymj7SBBPgZT848IPuo0yUI5NQpS3s9ZOZExT2Rmjv1ynuLOVxTMnBvjEXt+6C+FE5s0AZp4XwMw2deZA05RnPgPWTcwZNNc+9Ny8rKmjz7Trmc9A9B7ADNv2wrRnnuPNfAai9wCYy/VPmTMy7dqagYVOO+OHo9CA8AFq0Our7rxXQ9iW5wACcX0RsxGSwdvsKXXOJRRDgjPvCnT3XMtlqqzXCCD1OJHNj195iwIzR/++fFyp+M5u2lPI2m0U67VqAXkeZqpiufxxUGLRCEDJExM7NC6fz3CZxaaXviTBrJj+ZWRg8ahK/wkCNKBGkDjS4ZIkXHrpizZIcDmatjIysyt9vQTkeTSkLYGn1dY2MQZFoOY5tGowp878/64qP0jFYNLfdlPxZkCmP6TtCgoD42Igrn42PXzob7NPZMDsJAOXNpu+KHtlSMDHVwoJ+JzL2IoCisXUCKiz69YnkkEsCvsLX9fTl+9JONO6CnxhR130bMpf5lxgZfX42dYVAF4WQ4otW5gAHuiBkYwAwEGCXyog11GwSuS/HiQlgICLfkCPJSWDh29yArEBxvb/B25zx2Zvvxe0AAAAAElFTkSuQmCC","DealMaker":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAYAAABU1PscAAACUUlEQVRYCdVYu0oDQRSdqAREY3w0QqyCTcAy+AnWtn6Cv2cpVpaSUkgjqQwIYjRGEYKFOTFnmUzmcXf2weZCuLM7c+85587dR7amlNqc/dbWNtaW+YL4VhoBnXb3N8362LX9QU/MS7SQxM8vurGc0sXdqnmhJEJqs8zeawDkW6fHqtU+SUh0ztqq/zhQ8FlNz4MxbTh4VsOnFxUSIdoBkkdSmOkJGuuZj/HAww8CQubdAVQfbfP1MVHj0TiUK9f55mFT7e431MNtz7sLzh1g34OVSV5SmRg1aFUaMCEABi6uVrLeRln5+nY9aRcmLoo88pu50VrggC7QC0ou8CsCSN7sSyw2AXAub7NhgItLxJIAk/z0Z5o3v+h8LhGJAJO8rRLR6BkCUURysYlIBACDbYMA10WTgUt0KLjoIvRESwL0CY5fhyMOS/cS7KAAsJYkyludFDMo4Or6cs5NmjAPIcQiti9nUACCJYl8IDFzUsyggLub+zm+NGEMWTOGWMQ25/XjoAAsliTSk+YxlmKKBJQtQkoevKwCXI/tPCobk4MPWVtsIsB8WEBEVQxcXA/ZRADImiKqIEB/I7a9ISwJMEUguCpmIw9uKwJwUt8JHNPKaCsbhos8eFkFYAIizNdpvg1ivgjTe535wQFceGz64H9iBOh/9ebHiy8UWb9K6F8hkJcXKsYwX+X/VyjlFYBFuIXtHTVU42CHMaX4yfu3+nybeKsPIkEBWAQR8OZO4FwRhsrDfK1DXJEALqYQHhflJcSJnUoAg6rknXehKpH0cfkDIcMmbFyC8HAAAAAASUVORK5CYII=","Desequencer":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEwElEQVRoBdVYPU8VQRTdRzSoDxQ/EhGIRNAYtTIaGxMrtbS01FJr/4DxD1hZ2NpaWNiYqJWJFkZj40ehwZAAQiGCQJSYuO6Zt2e4c3dm36y8hcckj5m5986958znZRsnxs4mW7n0dAL8ucvBSUgz//gVSsmYgm2ZwBA4f/pImU1b3eunb6QNQadPHt1I8MuKldFQjaE4uibmRsQW4gw2IrynmNk7N88kt++/TS7tXDFDnv1qWlkOPMpXHq/Uth2BlExfvvsKf6XOMr0hkAf2VpEEouOWEbBOiCSCRDp8dJDm3nr6yyzkZRNRKW7oEFsnkzPzCX4o+WpwSxmZ+BOSCxPbDNlWjutbAceJDZk1Rof2mW6+ElKVXL911fSfP36RXLxywdGxI3UP7j6k2NbcrpwwKlRcZ/X0CgTBwxkdMxC2C38MNjw2wmahljqO45ajT8aQgynz7YBt0pBtDkB/am7RiEcO7jE1dJyRpR+tWwaKT+8njF63rTBv0E6OpU1sXNqj1itgZ1kayfbyymry4fM3KXLaywtLTl92ynTwCd9lRRKknV6BRjbjKWcbRnJpGWDo5GgyRA+qXpxfTPoG+pW01ZW6kXHhYbyln/k4aUj0NXuduHSW7wbnDGgCsHVIkDXB/+3dTn9OLWdXth2jrFOmg++e1T+GBONyvA88dD4CkDskCL45OJBg74ZmGAP/V4exKIixMrtgVwKyEHjoQgSgMyQG+nagbRybRvZnemKKzVpqSWJh+TdiONtGBi0jYAZmDryva/6iSl/ravM6pROQiHi1i7cQHfhq39Xns1uPrGqMwjUaCl7VcchPjLxKrCgCVRzGAIyxiY3pOwOhRCsmbh02Go9zoDUBmwsBCV7H/BaoA1iUT9yCp44dsrZZIglCloTcQg54O6LLGjqh0yvgzYV+fl/Lb3bv96cJneIpY9GnfJWZSFLnEJCGMEBOIstGbSc+nj4MGqPcQhZr/nTzCd+Uc8DJ0lgsyLzhJaCNurnvJcB0mrVc0o0iw5jEwFrH9xLQRt3clwSQfXYzVoNNp9bOLZRZmBRas2Cm2MwUsU+89hHbZyzYIxvlYRbj7SMGmSYAmWOQ9dO6QSMoiyeWxkNTU8st5Ci2SqcdgU1NL3Ta4JtU3xainQWP512nEJ36vs9g+t9Uk1IcPmC+TugEjmNQ+z4tQm7B4+nGP/U4TCTRvxfHufOF+x/g8Q4glWHuE/qw7CPggCdMTYJy1iAV+38ybhqC5XjWEjxlZST0GfCChyPMBmbFLC09d7j2gUcIJnC+M6EJGEgcgA4eDj5wdZLQ4GVc4JCY0GcpEAgZckAdJDR4xtK1D5u+hZwvcnAgv42iz690aHe6wDcmCEXHhUynEZD5DjHkzgdeCFAIns87byXoqt5M8hDzXDEDJQn4ZfGBhy5EADqHhALP5z2VJDCoasnBW38+EiHwiFVGAPqUDtHJZ57BIELRnz1a0vi/BX8RMa13fQasIm80MtCGRAA8zCSAtiuiZlzHM/4iYtpxhVvIatYaIGEcr4mCrQYAXju+y7wXqGU7AjwdR8eMIRAL3ga/92qObVvnMrlaVhdoRNm2OwMB31FifTaiAEV5FkbtzoAwrdysBbBG8Q/3LkjOvItOXgAAAABJRU5ErkJggg==","DnaManipulator":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAELUlEQVRoBdVYXUhUQRQe0yBQQsMiVKIWEgSJoHoJM+iPQujBIIl+CYWegiKCIEqjx9igp0CJ7IcoSHqRwkiifEoDiUAx2ERUhKQyjHxYq/3u9cyeuTt37t29d93dgbv3zJw553zfzJm5M1skhChOPAVbVhQs8iXgJZxAXWR7nNezLY/EhpT4mcQrShhZKQTwnQ+uKj5iPXERaS4ReKNATqdwO/LF7dtO3RRBSRR8CrkSeHHlLR+sUORs+NQSQKAtOxrSThkTS6QffIZNIoWAE3wYAclHNkgoBHTgMWoo6S5gbsNHPmwSCgGeNkSGA4GcbiHiOhLp+tL1VwhQsLDAU0Dy6yRB+iBvhQAchQ2ewOlIkC7IWyHAwW87UyYqVq8K4lvawg8e+EThMyE7ZSgon1Y4RqFAkMMiAV8o8P3x/rxFondqwG4M8KsQ+DRoO5yOVAVw6W06Ozjt3clnD4WAT5usddMdJr3OSnlDAOCv37qQMjgdl27HTSSMBLqjz1IcBmk4ffGo1pzAd919YumrIzWyH0iZSCi7kLRaRsENfF19ROABKRzzdekFmDknEHSs8oLAy773ov1aq5YL2ttvdGl1aDSuAVerLCgAUkei89ErY7S8IQCUAIu8R2nYWisGhscsmX5oHfBdKacEaNtECnkVfl9P3KXl1poXa8ALvElf8ASMKcSnzTQKfnXOnIZdzbpSv+bafkYCuoBaLwEb204cTNkqeWzd7kQhc5pCfPTdQIKcqRhnwGSYDZ0XWMR03k+MBEY+x0LFSXs8OQWYH78WqOr5doKHgZEAOtCo0BcxaB0+edGB4novWflzt6navlJWttg3MszAVGzS8kFH3CB1moHZp/aNjOJ4gXTqccynr7FxBhCQgpKToHXyE9bbSCCsIG5+aI3RrLr1QztlgLNPqNto7/de6f/NIrLTLpUPe0jUvgkc3nj2HW60HmrXGi01hjoDTWuaZKy9xf+kPHuyWcpcoHSkmYCO2riMGeLtH/qGpBtJYGlRxC1N1NaXl6X3x9bZmiJxbzIJXEZJCNBFR//IJrf7MXXQHadJx9+SABppZUPG2bt0fTnENMqccLeZs/wgBnxvrKqWfiHThV42MqH13DFWU0WFgKpK1n7P/ExWTFJilM9vXiHufPmr9GopscErjY4KQPJ7AZ2FDh3YpfTkxw8ojARoEY0lCDTu2S8dvet/LWUuIH06dq8UlzcI8fjrWkt1pBh7foV4vpj4towmc5fbQQYw+kg6daa6kQA3nJ+Y4VVJCGSIHGQAP77pm/XAYGFC2OAV62TFOaJJjT/JNwGnO06Iy+hHo++04fXx6SmrOh7wb1LfBPqHB2V87E5Ud8qy0zIJvgjU7qwPFQ52ou6osLfsDDzz3VIe5nR+6G8MnS6TNh44E3udjZGAziDf2kI9C+WC3H9503E23V4KcwAAAABJRU5ErkJggg==","Evaporator":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACxklEQVRoBd1YTYsTQRCdiDfJopjDQjxoWDABb4Yc9yQe/bEegyePst4WVkHixYCHiJKwtyWYF3htTU1PV890Jml3IPRX9av3qrrTPdMriqK3+/23z0PNfDKabnVfTu2bxdUDyackAORnb6dufLn4UQxHz2rbbkBU9BwxFF0NYsyLrRTh1Gjy8Lb5fRvt9FiGCLBcJXsBPvLHIuTzYwVOinAZ8AHpPgsY9jE2Gjel3UhAiqOu5pY2sc/Jl89ffd0H7cOmlU//ySPZDNZNAePXL4MAhxqU/3ZNMO//EmoSDdg2Sb/E1stIjum6zJa5hPTkrtqSVMgHhEqxFQGTV6P9/JvrRSma7A+BYwzgsbbEqpsDDvIhrhSAi1yPBxkMPrz/KOdkV3/z7rKAsE/zqwJXitImzp08oqk5OgEyLdmFXRGSXCt7gLbLbz9ZzaIcXpx7ebgMyNHcyINbHafaDFDQi75pQtNOyu+buyCuyc4CCKInDsYELyggBiCRY/L0oACgnzIDMepMAafOghXAoABrckyEUmxighcUAOcxICkkU+eaAk6dBUug9yCzJuU07s3A2eNBThyDXLwZWP9ZFfjhya2u1bj3AXlZ2qzCx7cGOVa7P/i3YHA3qrwPkEhuUZd8yJHl/czAePacArPYAyAjOTlyu4rLAD6Yyjed2K8EEqzLuubGd2K3K2AA0jRk2SWpNtiSI+aX/kYpog3wMeZo8vDpMkACOYvwrYqKAAjxGVJgbqVfQMQXCR58+tDjYdO0v21gSnugDQgPGZbEYJul1c+vDlZJHJbJAgh0qnJ/DsA5vo9yWTAKIVK01ecF90/T/pAvPcZ7EPqdADSkCLRzfCR58Kts4pjo5ySsIuDsad/kt/612V9lTcMGBsh+rG8JW9rEuF+DXOjpgjz8tfVd2gMkjmiwrks40n2HbDf17RVwSEJdY/0FcyME6WrqDgAAAAAASUVORK5CYII=","Furnace":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAD0UlEQVRoBdVZMWgUQRSdiKABI4gEgohgOqvAIdhaBKySShAhpFDERlQsrCytLETFRkSLIIhodakCFtcqErSyi6AigSCCEaIgh/c2975//s7O7S67e3cDy8z/M/P/e///nb3bnXDOTfSusW17xhZ5H/jeEIETsye70H/ceCcEqQutr0MX8q119Iny8UoIQB+v3ErmLy3f5jpH3ev1LTffmhZ9lQNtO+QbOkvCy4AGD2CLiwtV4itkK+QbQeyR6GoSQsCCj3k7dHB/bLrWOUsiIVAEPNC97HypFeQg45qEZGDQJs7XVf+0X7SXU8ZuHGaZFMGSScAaGVU5dwkhIz9+/q6Ex+qrD0E7C2fnEn2R7OcmEPRYUrn2thPcSQLByQxlKQI6gnAak+G3DLAMvCm1EGDaqiqTlKeKFMRJc0Jg5ekbt3zhlMtT678+b3J/r59zcRlLd2tbbSo1JHhgZRMCUGgSXKB7kjt/44xWu0Gyt7gnPLxzzaoGyiHw2OQRgIIkMA41GgrN1a3TkaevFAFMhH4qhHQ0Uncf8y0EUMcHjs14WCZnj3hyk0LMt77nvCexnmgSbBFfFqNkANHHJC7N/sW9R0XsV7723PXLYpPgk0p5v6sWAhBJgjsIft/MFFXuz+a207JMVDCwtiEDgyZhy9wrIWCwC+oCm4ev9W2xwYaXgTxGsQaRGZVWioCNTFVkygQmVUIWDIzSMHu7pkqZPrTfmH3JAO7wUI2FNtNJaK4JHU8j+BICEPKSGGYJafAeAUQfk7j0cwCL2DTwqrMA29o+feqe4JNKyfMc0JurBqxtY5zXvi1zr4RgSC8YFBGsb7JpbPSbIsAJ9DtHD4s4+fX7UGUBYgZRAgCt27BljYXjKIGxygDucF1jeIU431oiUemv3Lwv46YzQsc8jSB7GbAkuEH3+D978cEz1/Q9QQwaPHRCANHHJC48B/QHBm5GjzfDT64uOWSi6QwQfFIp/eeA91tIlxDAHp8SfjLWxHCP8MJ6jnnvVCXDNpvF+B9hf4VdABKftv8msxzjUxBa0xmw2IAhRQBKNgKHrMecZ6Qh131P0KftowRYQgCvxzTSVAZwIjLr9M0+SkBHXY+5uYkM4MDIAg8cUQI66nqMjWVeD2Jf0UbwW5117zlFOwmB5LNl23Xtp00ddT3G5ud319z06Rbt1NoDPHztbHxL/LTbq/K92PvQja+VIMH/A3ytotHxFQeMsuF0wBkdOiW4pmwPuwwUCGjwsOkRgAIkCBJyVmNUsubr0COg+iM3fKQIQAkS6EetWfDAFyQwasBjeP4BND1AqoZdO6YAAAAASUVORK5CYII=","Hydroponic":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAABACAYAAABcIPRGAAAD8klEQVRoBe1aTWgUMRRO1ZsoQi/alSJLET0oCLUexCoIBQ/SCiKKiFgqSA+CIj2IUArFwyJ6K4Kl1YPoQbTiQSgUtOLBsiCoUJBaRFwRoSCK4KGi/bJ9z5eZZGdGd3Zm2A0seXl5Sb4vL3+TbJNSauXSL7NhlQ351nz7ok2ftG52vujD27QEij1AwAevnEsaq7X9oQvXtF4SYQIAn1bgXjYgQiRWIDNL4IEXHU2jRROAMquBCTyefJYZDhKrntV6PE0qXnkOdO1R29qamdDruQUjzRkxC9QuYgQCPjNZ5DnAkxgGNK46utqRTF0AcASawJANAlAgEBHIa5vXIPKFsf6/JFfv2OzLD6P48fItm/WOlMGxYln4tvCdVRI4Ka0EKBMxkcm1rZdqlkcL3Sz/i9A38NBarDT3WettoGWBQAJkDCIuEmRTrRjgg4BTW7wKkSJrcWgPgBi8EPcElytMmM7MvAcaBMK4OU6b+vIAljbaDePo1agTGBh8XzhhgJXmP4Yxq4lNJAJYRk+ePxIrsFtX1WLYTQxAIhFAgdk384hSE+prEqem2wWQ+vJAYxkVrq+WGGkVaiyj1ep2UU99TWJBPDVifXmgsYzGMPAay2gMnRqpyvqaxJG6pkbGDQ/UqKOdzUTyQBr3AefdKE6eLtpx3VLTlbqtXdeHvo8AAU/bk6vtjRhEDQIAL4G//1SydUbNdZtactymfCOGkglI8HjgezT9So1Pz3BBm9C6e5dNXRXdh+cvuJ5TnR3qYOd2RY99koTzKOEFXwnsjb3ruDGvcPrpV62SNqRDhgSKNmSa6gIWELAFwwP3JoaZJYwH7z6wlWGdi5QEC2MJmAtXELwkho4eYmuMjsM9l/gJyiCA15eB/h5tTO7ikgkL9G5dGJlQ8hLYN4Qw9hFcLkuKB+Hytu8jQAYogNmPlUiuApQfdxx2BYy0E8cN2lX/1K8m56Wy0wPeygYv2x+kpd3QxfCP3rKHydNUF3l8/GZRtZ7YqfIbWtTP2XeUbcSRPHB7/2+jMKUpNjIDErimpx9MSZbX9/sGujX4SlVFIoCKCCzFlSr/37wnhWCvhx5CAHN8CqtuObhkyq9GDA8EBU0Ax4igE+b9sd6guoxNMMgY/0mSwZtGHjwAEme3LB1tvuTZvIy1XT9FhfZAEhsbdZprDwAjYw6gF2gyMd0EBQAn8ITL6yl9lJBDqO/MMQ2Z/t6VIH6jaQI+ev2O1tNfcnxDiAyIiFFLhQSdVSqYGFlySKKsTBuGywnC5c0zDnPeiZzLb/Ta1zxte1Sn3gcY9kD5m7P8HewlUnPUjgbpm1l+H7MHZBnMCZlOiyyBEyYrAcrMQvwHTPSeg0cLHrgAAAAASUVORK5CYII=","MoistureFarm":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADvElEQVRoBe1aPWtUQRSdqNgYsBAs4hap0q5NEJbYCumChYiNhf4ACRb+ipDeKhBEIoRt/KiswoLamEYwWGyxWUSIsKCNpNDz8Ax37rtvZh77zL4Fp8jM3Jl75py5d+bt5u3Cg83d826OywWL+6C/fWrZZ23rbTwq8S0ZQP7+5h23vHRt1nyD9YfjY7eztX2qRQQCQH7jdq9w7Fy95Ebffvp2gPanUzXWlB3rSazh2Dlw6++HIrwASd4iix2YDEd+qNu7UbRf9t8W9fjHr6Jev3WzqJ/uvilq/pH2pcWLNDuNg4HLy53KDNAivACPWNEoUspIKxLoKj8SVmZXZSeOnp/qZwlAOukiwyvHmrIDk1gSX7ezBAAIKYTCNOKONZlCSB2W3EukJECCEAy1B1RpRCH/UyiSptxIbC4zgLZSBDgg61gKHXw88qC4iXhIq24hphzw5W1DOzPAR1wSMdqVAvQB8oAqhQr7X5tMIwrRazLlcu2Yp7lI30oBclKbbiFGiPwCAXqQk3JTCPO5w6kU4lqMbOMpRPKsuZCLpBDnom4yhSSubgcR4CDJWqnDOWdZIwPAic8iuXZJAMljUuzwSJCzalsiAgGSPEi1KQLcJM3xHAdQv9h75bttIQ9CkovkiLFAAAyHg3eBA2xtKBABbroEKcRBXGm85mibda0/QpCPKYCDqNeur8iuw0cHy/b82etgXqpz9966iWNhx7BKKWRNtm4jy2b55tgsLMtmYWUJgKMFaNmsRWI2C8OyVWEkU0inDEJs2bBAbhrJ9OENIzGlrYo47VkRALgsFKFtIJYqkjznSvLSxnasTkaAzloE7JYtR4TlZ9m4dqzOikAMYNZjcy8gO4Ww01UPk6ajUOchmi0A5OsATyOqzlpZKVQHcBri9MVG5UY7GQFJPnbP59w+JIg6hUURqahnRUAu3Lb2XAiIpVMyheSOP3n8sOjyUY8OP7dY31elr24TS9vRr4NVSwCB8bJh2kKsaXHmIoViBzkZgaPRiVsV//ZO7VgsX+EbI5PCtsaTAiynlA3/nZPnBPNxVqzvtCms1Pg/EYD8buKc5ER/Ls5ALApJAZPvk5h/MJbKf+zoh4PDwGfaTlJA7gIgBoKxQ7q61nUrnSuNivAC8Ab80/vPni92M7WjnMxdBcFUoUD6xOZb0QdH+bY+OMQYwJtwvq0H+PGXr1Eh/f1BwQE/T8gtELqztVdEw/KhSKwtC9aS5DG2YP1aRf7YAw6yLwHRJmBsjvahX8pHr821JJ4pQE5oe/s3ej/fQjrhClkAAAAASUVORK5CYII=","Printer":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAD+UlEQVRoBdVZzUtUURS/fo1OmvRBGllTiRuhoIVJLQxXQps2QZuKNm3ctCiI/oQQbBPUJgiJNlEQbgJXfSyCchEYSSEak4pjZCWa2jjR/J6dx5n7zrnzxmacNxfGe++5v3PO73c/3pdVxpiq7K9iS3XFMv9HvBZ1Z3vXn0oUMj45Wu0JAPlLV89VlIahW488vr4AYj/+ftLMTE5TN1J1W/t+03mkPYdTQADIz0zM5YCi1MkrIAxZe7vRcobxLTZGvQq1dewVc9nkAZJsovMmjRoXhFMFYHCwvxeVX4gozgn/AUBjPrhIDZuDHTZwBjjg4+dZQ+rPNx02qewgiKO8GRn16u6+Ls+GvXn92EnzcGnKsxfrDzi4ilPAwvSP7IGe9/wHzJzpbkl7bZDHjL8efuEJIRFD7zZEuRIWOrYQxy1K3yj6SNbt8dgGeSkpyH+awJqUtrg4ILMqwHUpxYwTebRLXVxcnFvIRWwriLvy05i6AgTgNb9Dezc8dsfmY9yn1O2CBIAMEcWy0tKSrdRkpfgFbSGfMHvUoMupFHwrbAEBeGCKapG4BQTghmQ/MEVVEHj5Ag7ta/N4Hu3YHZrv2MS3HB/0C/F3JaLYwPCY3I4xvA9X4Y0sKpdFkApTcPbwRlbwVShM8K3E+FvITvry+SvbVNb+qd4eMb8oAOT3tB7McYg3NpiV5dUcG+9gvJCixbLjrNekTW2mzoCTJCKwhaJEniYEYjGh0q4ICCAnqss185Q/vZihplg7BZSbvLbNuBJVQCWQhxDxEHPyzTubuGCvXd9YH7C5DGvLa6YuFj4Oxy9+X3KFll9oaOmKRV5ioE0CyPMiceDj6hbiIGprSWncrm0yNK7F0fDkJ9WhBWhJpaCwaWS0OBpei0/2UAK0pBTErjUyWhwNz+PiXEolrwAtqRQMNo2MFkfD8/gaeWCcArSkPDhva2S0OBqex9R8CaMKgOrmHdsJl7fWyGgENDxPBF/iQFdGPo62eh/AYDL5xSQSB9B0ltVfv00sFrw3NGyLiX4anoPJd3ZqzvkQKQrggVLTX3k30F5Zkp9Q400N5udCAG40PEdyX23mCa9uIQDwGOsqGhkQkIqG51juy/GZmnUO89t5VyCTlp8GtZnB2ZF8NPz921d8MnbDfv99NhJ8ycorwA6KvkZGu9xpeJAfuPNUShHaFhCAt57TfT3m7r0nYhCNzP+Q/zAfN4vJGTEfN57o2sW7XjsgAFYsVf/lswHwZg30WYR/dpFmPnHxuEk+eGtazqTM/HCruZFoNTeTKb+W8kfis8pmVoA+q4grICktpe3aBfyPIf//GYp2iIstRiIWNoe/AuX+yhyWsI3zzoBtrKT+Xx5bj/F6+gWTAAAAAElFTkSuQmCC","Projector":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEBElEQVRoBe2ZT4iNURjGv5GFkpGmLHSL0IgaLERJaJakJhlLK2zYTNmoKSllo2bDBhuWRpoSS0maIgv/IhOiJgslIWUl9zkzv9t7z/ede865f5qmnPru+55z3vd5n+ec8333zjd9RVH01a9F25YsWubzxP8LWOgdXNopgc3rd/ztBOPtx2cdnQLdwG3dxBC/PXWhE/7FkZFxl9+ukGwBEL92c67wqv5lHQn4/vOPyz9xbG4hcoUkC/CJw7pbAsDLFRIVECJOwW4LADdVSFBAjDiFeiUA/JiQkoBU4hTotQDqhIQ0CRB5bk4SsY+fzzh3z/ZBhpzttoBQHYpKiL3Ro89gAeryiQPYC6ta1I3hB7/IYisRA+50ngWL8SgJiCXkEHt44bML3z++NietKdYX0jRZ75QEkOAHxvoiC1GfeFWf2Bgu8/C6wcC8jd4DxIduVpGDIFY5lqD1ibF51MCGajFvbbIAm2R9yMniax6ivm/jbLzFzPFLRygnmVifCH1E0CdetmrMzqf6XREQKtYuSX7ghXDtePIRygG1Bdrxe3IP5IC2Qzolp4pD8g6kFOh1TNUpWFQCknbAD1Jf191HL3u9wA181aJuYzDgVD6FrAiI800YwOnaMHWoe2jv1pbYlQKUAQCAPgoiX73/5k9l9Yc2Drh4/3xTFx4hISUBJADgs+kW8SuvrzroU8VJZ1OF+HxKAlKJT1y8XoydPe7jFRApTcwPVO2YxSI/tCP+j7mSAK2wTfZX3BazJClsx6p84lh5G2OxibNcbCx+8DEq4rq0YroEblttwxrbbfgq2OpqBBrHx1It6sLDhDe5pR3QLMTlsyoUwWqOptWyK8Uf4JrfsnNT8ebpOxeqv7eJU45/nHxsaiuZHXFA5qO0Ayj3V9zkBN3Zr78LS55AiVDTnGJirUoIvPzckgACAMEyXmVZ1clb9900hNXR6utijBhyFDP74YtMw7pO/YPaWMatLb1WOXdpzM4n+bXVy4uJy5MuluMSSkTI2OnRpN3wcc6fmUh7rcIRilm/gO33D6wodI0c3u2snbN+rAbzNgc/+Qixjb4FyLcirja8b8jZn99+OVv14WOG+lW5TU8hvfGqb5H7h0U7R0kFtNpTd6YLCMunaW5mNv+nx+jRA4WOjpp9K6d+kwAbkCtEZ/re1ANBOBGyK9fVZIofn2ad1cdgbaA4ODLc6LdyWhEnrySACZSmCNGjUTfytt27ihfTTxwE5MHDKkat1eM0hTh4QQEE5AiRiFp9ddkJYdjVj618DnH4NT1GGWxlef0eukckolULrXzojLfC0ly2AABjQoiL2XaJg9u2AAAQQj/XckRz84jvWABAC2WDX2QLRSi37n8BuSvW7fh/lyji7pRX9aAAAAAASUVORK5CYII=","WaterPurifier":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAABACAYAAABcIPRGAAAFGklEQVRoBe1aT4hVVRg/MwQ6mqsoRIeaGYOYzNCc3NSABFku0kWL2bRz0U4UAmkV0UpQE1uEqwgCqUW0kyRKmNzUlIMT2iLnjVCDIK6ERiWm3u+8+7t+37nfufe+O/c+3wsPzHznnO/f73e+e98997w35Jwbav8NbBseWOQJ8IEn8BgrMDkxtcq+Ja8tzvWUbFk8KQGAnjnyroXdz3152q32igTA52M5m+IsvaoIWLQqadQ1dIrAh6FVBW5d/DXUp+Mn977kK4RKpJMNdLjyeVhkWkVAKsI+ApJEqKt7XBY88poEvp//WWF6befLftxNYBWg4iCGQ4aL3gPyhg0DyQBN9WVOiSXMl6lA6/plb4Ob6YMTR93S8l9ubMtW5WfNKYMKgzDm9Duvprk/fO/j6H2nCBA88gM8G4L3osXyAEubhJP4iEcR2HPokMN13krugR3PPpGuAh0gkQi6OltYAZln4Y/bPtX4tl3+g6R1+sFzQBEgILn6mAvBxlaK/lVlXh5gmv3ix0xokwCtwPzab4v+j3OU4X3B+aqyah5FIPYxuX/ftMJ1/sKsGtc1KJMnxKgIEIi8ROZnr7jJFyaoakxaeay5EIBJ4PNTX7k9+6ZS23OffpP22WmClJUHlxbaTxfmHB+oxACpCGCrgDaTSPTHn98N4Vvr6i9eYmUYOFHVInZOv+jjyJwMrObETkERoLElN+wYc/NnP0tVIFF3Y8ztM2+7vxeWzPDAIZsiAKXlSKc3X3/DjUxskf6191cWl31M5rTwyKSKABR0lEYPs1+ERxG48cnXuVgff3pzrn6tSoBFBYpwyDyKABVyJ2jd+bRrUkoMMk+IJ0MAjnhsXz9+xm07dthvoui08MN5t/fgRzJe7X3kwJ6nbMsQkPug0ac2ejJyD9JNecuCWItdhgBAo42efL8jk7EfJP9i5ZU2VfqsdDe+mTeyc6e+Vf7hWCn7YJCpADD1O2i5bhkCuDxQylBKpyqllv5l+jxeCW0Ld6MEF0oEWt444sbDiDWPmSMEGkujKsB3ztadf9y6zZtiPo3PX7r5eybHvZt33PgmBdfbZGcS15XRzjvvyJ+d91FGDIMjMFtZ0t36AMuwyMN8kFEC65/pHKWsSGujj8A4t8ExzL+vdLbDd2/kn2KEPkX2wHJ/bsnInkMAQeFIIjIJ54YuXXH3RNiYD+1hGvpgvD4hDr2VB3OZz3sYt1u0AlAiOMoXEmGSERgFzfKBCXzCy5GujGfl8T7J5Ux7KWPEpI1aFaXIGRAUTGQ/x6W0nYxRioB06Lf+IwIPuyKPKvC/qECVL/+q+FiLZT4HsJH7zt2y7DNz3PRBUcUn3JpkEiQTyMO9mrQZ+HtAVYAv057pc6OSaLSvVqWKT3uLXqYhT4qv/c7CpirQ9LkPk65FhhhVBRgY7wNlWze2jCl91nXOEKiKSvhYL1OqAlHvAkXe16Ax1yo+4eojdoaAZRQD0Q/zGQL9AKobDIpA00fn3QAra6sISKfYy4e0CftVfMIYeWNrgaME8gL1ky5KgKcSMbBNr3YsbzifIcAyDbdPAYpI4HiEH4eQ8rgkTMRxFR9gYSM+js0HGZV0XJ0a45SXmMdpBMFTifGkm1rFsUl3Pp1fgcV8GN+SuQToAMA8l5Ely9sS1+lDHJY0CRw48JZla86FJTWNSkzy28kSpsrEJFAXKJWpYFA1pyJQ9kS4AEtP1fKS7mniupKpCjT13VddYK04+On9QP/8/j9QKA16ePeJGAAAAABJRU5ErkJggg==","AgeWell":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAC3ElEQVRoBe1aO2hUQRSdmDQKBhUDYmJhENFGjGhnJNi7ViJCelsD9mIvxEbERhAEsbFYexFjpaLBJhaSIhERAqYRbSzMfeEs1+uc2Zl5+zK7sgObO7975pz5vLtvsiPOudGtz8CmMcb85PTZ36ytRP3K6jsv15EtMv+sgJC/dWehBE865u2bi84nYhf1GJCGoYDSCzVcgeEKRMzAqWMHaC+6hUJOFK1AAxVQgEvWkP+3ANlGpbdSt/G93y/sWoZAPn7+brtHl0O4sSBUwKOHb2Ixsvt9eBXn+mPtG+1IBYjT7Px59+nLT+q8ow3L/tHoIZ6YO+OWHr92J6b2dD5+iGZrN16+d7unD9NB6AqIB0Ro7xfLb3Wx0fzF0+cqDqFBggLEUUTIKiDde3Z/bKdedmTsboluIe0o5wBnAeSP7t3W3pTV44fyUQJCAKXbsgXsGz9Yca9r7QQAz9azMhWg9z1z7kU9CMOmYlIB7cUnfx1eC7x/4khVVdcyXFvPylSAOHQTwUBT6u0EpPhKX3qtIs/gzY31Cu/4lcuVlW0l1xut1qWqbP+EAo7t6yv/Wv3aqW63n7urN653yk/vPvBeqwTjQGvhWmcV8BgVRAHvlxTcQv1CMsQjW0BTAQy4IdK6LVuABimZjxKg9z/I4rld1wIPFnhSjolFUQIA3oQFYdjUMbIF2Od3btkSBo6tZ+WgAAlkTScQhk0djwaymclDFZbEApwBFsh6EcCAgWAmsUb+R4GxswMZAPTMDEQg0zOvyfdbnp4B38xr8gg4TVk9VihPBYSc+qktWwCe23WtnQzg2XpWzhbAAFPrQRg21T9bAJ7bda0lDDxbz8rZAhhgaj0Iw6b600CGtyG52tNJbubYG5nuVzcvsUbfzGUFMiEvF7w62bJu62V+5sL2LwXkfjZ0Q0dfKYW8OHaLB70k7cMSDnYX6H7eLSQdcIWoO5fM+34nIXyogJJkU8b+A7zKvGjNMvAjAAAAAElFTkSuQmCC"};</script>
+<script>/* PSMSC v0.1.11: general-purpose Probably Stolen machine stat reference/calculator.
+ * Game mechanic sources: probably-stolen.nicokobo.com, static analysis 0.46D.
+ * Exact outcomes conditional on applicable inputs; no genome/chemistry simulator here.
+ */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.PSMSC=api})(typeof globalThis==='object'?globalThis:this,function(){
+'use strict';
+const trunc=Math.trunc,clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+function roundEven(n){let f=Math.floor(n),r=n-f;return Math.abs(r-.5)<1e-9?f+(f%2!==0?1:0):Math.round(n)}
+function roundAway(n){return n>=0?Math.floor(n+0.5):Math.ceil(n-0.5)}
+const src='https://probably-stolen.nicokobo.com/en/items/';
+const base=[
+ ['Alarme','Alarm System','security_alarm',{energy:4}],
+ ['Blender','Blender','blender',{}],
+ ['ChemFinisher','Chem Finisher','chem_finisher',{}],
+ ['DealMaker','Deal Maker','deal_maker',{energy:25}],
+ ['Desequencer','Cryptographic Desequencer','desequencer',{energy:10,progress:33}],
+ ['DnaManipulator','DNA Manipulator','plant_dna_manipulator',{energy:12,progress:10,pr:2,qr:2}],
+ ['Evaporator','Evaporator','evaporator',{energy:6}],
+ ['Furnace','Furnace','furnace',{energy:8}],
+ ['Hydroponic','Hydroponic System','hydroponic',{energy:8,progress:8,pr:2,qr:2}],
+ ['MoistureFarm','Moisture Farm','moisture_farm',{energy:6}],
+ ['Printer','3D Printer','printer',{energy:8,progress:24,qr:4}],
+ ['Projector','Mirage Projector','mirage_projector',{energy:16,pr:4,qr:2}],
+ ['WaterPurifier','Water Purifier','water_purifier',{energy:4}],
+ ['AgeWell','AgeWell','wine_rack',{energy:24,pr:2,er:2}]
+];
+const machines=base.map(([id,name,path,base])=>({id,name,base,source:src+path}));
+const specialist=[
+ {machine:'Alarme',id:'transmitter',name:'Alarm Transmitter',stack:false,description:'Transmits to the chosen faction during an eligible insurance event; same-faction copies do not stack.'},
+ {machine:'DnaManipulator',id:'stabilizer',name:'Stabilizer',stack:false,description:'Enables stabilization of eligible genetic operations; exact success needs seed and disk details.'},
+ {machine:'DnaManipulator',id:'positive',name:'Positive Trait Filter',stack:false,description:'Limits applicable extraction to positive traits; outcome depends on genetic input.'},
+ {machine:'DnaManipulator',id:'negative',name:'Negative Trait Filter',stack:false,description:'Limits applicable extraction to negative traits; outcome depends on genetic input.'},
+ {machine:'DnaManipulator',id:'precision',name:'Precision Trait Selection',stack:false,description:'Enables targeted selection where the operation supports it; outcome depends on target traits.'},
+ {machine:'Evaporator',id:'solvent',name:'Solvent Recovery',stack:false,description:'Only Alcohol may enter the distillate. Water and Lipobond Agent are still removed from the source.'},
+ {machine:'Furnace',id:'blast',name:'Blast',stack:false,description:'Three eligible metal inputs produce two ingots instead of two inputs producing one; lowers quality offset by one level.'},
+ {machine:'Furnace',id:'junk',name:'Junk Processing',stack:false,description:'If normal smelting cannot run, six Junk items can become four Scrap Metal. Extra modules do not stack.'},
+ {machine:'Hydroponic',id:'nutrifruit',name:'Nutrifruit Module',stack:true,description:'Each installed module adds one Nutrifruit per completed Nutrifruit harvest.'},
+ {machine:'Hydroponic',id:'neutralizer',name:'Dream Cap Neutralizer',stack:true,description:'Each module adds two to the Dream Cap conversion count; produces Meal Cap, taking precedence over Nightmare.'},
+ {machine:'Hydroponic',id:'nightmare',name:'Dream Cap Nightmare',stack:false,description:'Converts eligible Dream Cap harvests into Nightmare Cap unless a Neutralizer is present.'},
+ {machine:'Hydroponic',id:'loom',name:'Kotton Auto Loom',stack:false,description:'Converts eligible Kotton Fiber harvest to Kotton Fabric. Further copies do not multiply output.'},
+ {machine:'Hydroponic',id:'filler',name:'Fillerweed Production',stack:false,description:'Adds four to Fillerweed harvest once, and prevents seed return; additional modules do not stack.'},
+ {machine:'Hydroponic',id:'filter',name:'Hydroreed Filter',stack:true,description:'Each installed module produces one filter at a Hydroreed harvest.'},
+ {machine:'Hydroponic',id:'smuggler',name:'Hydroponic Smuggler',stack:false,description:'Clears the growing seed’s contraband tag on an effective cycle; not a blanket guarantee of legal harvested products.'},
+ {machine:'Printer',id:'melee',name:'Melee Batch',stack:true,description:'Adds one extra melee item per module when printing an eligible melee blueprint.'},
+ {machine:'Printer',id:'cnc',name:'Computer Numerical Control',stack:false,description:'Required with Metal Printer for certain frame and gun-part blueprints.'},
+ {machine:'Printer',id:'metal',name:'Metal Printer',stack:false,description:'Enables eligible metal printing; some recipes also require CNC.'},
+ {machine:'Blender',id:'chem',name:'Chemical Equipment Module',stack:true,max:4,description:'Reduces loss on each blended component; at four modules the modeled loss is zero.'},
+ {machine:'ChemFinisher',id:'chem',name:'Chemical Equipment Module',stack:true,max:4,description:'Reduces the fraction replaced with Physical Contaminant; at four modules this addition is zero.'}
+];
+const scenarioFields={
+ WaterPurifier:[
+  {id:'volumeMl',label:'Total liquid',unit:'mL',type:'number',min:0.001,max:500000,step:'0.001',placeholder:'e.g. 2000',hint:'Water and all contaminants combined. Scroll by 1,000 mL; type any precise amount.'},
+  {id:'purityPct',label:'Current purity',unit:'%',type:'number',min:0,max:100,step:'0.01',placeholder:'e.g. 95',hint:'Purity measured with a testing strip. Scroll by 0.1%; precise values can still be typed.'}
+ ],
+ Furnace:[
+  {id:'oreCount',label:'Metal Ore in batch',type:'select',options:[['','Choose ore count'],['0','0 ore, all scrap'],['1','1 Metal Ore'],['2','2 Metal Ore'],['3','3 Metal Ore (Blast only)']],hint:'Normal consumes 2 metal items; Blast consumes 3. The rest are Scrap Metal.'},
+  {id:'flux',label:'Flux agent',type:'select',options:[['none','None'],['basic','Basic Flux'],['advanced','Advanced Flux']],default:'none',hint:'Basic Flux may be consumed; Advanced is not consumed.'}
+ ],
+ Desequencer:[{id:'cardTier',label:'Desequencer chip target',type:'select',options:[['','Choose card'],['service','Service, 75 work'],['supply','Supply, 75 work'],['engineering','Engineering, 100 work'],['medical','Medical, 100 work'],['security','Security, 125 work'],['command','Command, 150 work']],hint:'Expected powered cycles if an eligible input card and empty output slot are provided.'}],
+ ChemFinisher:[{id:'recipe',label:'Finisher product',type:'select',options:[['','Choose recipe'],['dream','Dream Dust vial, 2 mL'],['nightmare','Nightmare Dust vial, 4 mL'],['caffeine','Caffeine Pill, 5 mL'],['zyanide','Zyanide Pill, 0.6 mL'],['birth','Birth Control Pill, 0.1 mL'],['phanta','Phanta Pill, 0.5 mL'],['nomore','Nomore Injector, 4 mL']],hint:'Volume per single output press, when dryness and mixture-volume checks pass.'}],
+ Blender:[{id:'componentMl',label:'One component volume',type:'number',unit:'mL',min:0,max:500000,step:0.001,placeholder:'e.g. 100',hint:'Models one ingredient component independently; actual blends contain multiple components and have output capacity limits.'}],
+ Evaporator:[
+   {id:'waterMl',label:'Water',unit:'mL',type:'number',min:0,max:500000,step:0.001,placeholder:'0',hint:'Water present in the source liquid.'},
+   {id:'alcoholMl',label:'Alcohol',unit:'mL',type:'number',min:0,max:500000,step:0.001,placeholder:'0',hint:'Alcohol present in the source liquid.'},
+   {id:'lipobondMl',label:'Lipobond Agent',unit:'mL',type:'number',min:0,max:500000,step:0.001,placeholder:'0',hint:'Lipobond Agent present in the source liquid.'}
+  ],
+ MoistureFarm:[{id:'freeSpaceMl',label:'Free receiving space',unit:'mL',type:'number',min:0,max:500000,step:0.001,placeholder:'e.g. 1000',hint:'Caps transfer; pitcher filters can remove liquid and reduce what actually arrives.'}],
+ Hydroponic:[{id:'workTarget',label:'Remaining growth work',unit:'points',type:'number',min:0,max:1000000,step:1,placeholder:'Auto from seed',hint:'Defaults to the selected seed’s genetic growth requirement. Edit to track an already-growing crop. Saved presets retain the value you entered.'}],
+ DnaManipulator:[{id:'workTarget',label:'Remaining DNA work',unit:'points',type:'number',min:0,max:1000000,step:1,placeholder:'e.g. 100',hint:'Optional: remaining work for the selected genetic job.'}],
+ Printer:[{id:'workTarget',label:'Remaining blueprint work',unit:'points',type:'number',min:0,max:1000000,step:1,placeholder:'e.g. 150',hint:'Optional: remaining work for the active printer chip/blueprint.'}]
+};
+function scenarioNumber(obj,key,min,max,integer=false){const value=obj?.[key];if(value===undefined||value===null||value==='')return null;const n=Number(value);if(!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))throw Error(key+' must be '+(integer?'a whole number ':'a number ')+'from '+min+' to '+max+'.');return n}
+const codeWork={service:75,supply:75,engineering:100,medical:100,security:125,command:150};
+const recipeVol={dream:2,nightmare:4,caffeine:5,zyanide:.6,birth:.1,phanta:.5,nomore:4};
+function purifierModel(volumeMl,purityPct,p,q){
+ const T=roundEven(volumeMl*1000), W=clamp(roundEven(T*purityPct/100),0,T);if(T<=0)throw Error('Enter a nonempty total liquid volume.');
+ const pct=Math.floor(W*10000/T);const nodes=[[3750,20],[6250,15],[8000,10],[8850,5],[9400,2],[9800,1]];
+ let D=nodes[0][1];if(pct>=nodes[nodes.length-1][0])D=1;
+ else for(let i=0;i<nodes.length-1;i++){const [a,da]=nodes[i],[b,db]=nodes[i+1];if(pct>=a&&pct<b){D=da+(db-da)*(pct-a)/(b-a);break}}
+ const B=Math.floor(Math.min(T,10000000)*3/1000)+25000;
+ const multiplier=Math.max(0,D+p/100)*1.25;
+ const budget=Math.trunc(B*multiplier);
+ const coeff=q>=200?0:q>=100?.1:q>=75?.2:q>=50?.35:q>=25?.65:q>=15?.85:1;
+ const C=10000-roundEven(99*coeff), retained=Math.floor(T*(10000-C)/10000);
+ const removed=W>0?Math.max(0,Math.min(budget,T-W-retained)):0;
+ const remaining=T-W-removed, waterAfter=W+removed, finalPct=Math.floor(waterAfter*10000/T)/100;
+ return {T,W,pct,D,B,multiplier,budget,C,retained,removed,remaining,waterAfter,finalPct,startingImpurity:T-W};
+}
+function moduleFor(machine){return specialist.filter(m=>m.machine===machine)}
+function norm(id,value){const def=specialist.find(m=>m.id===id.id&&m.machine===id.machine);return def&&def.stack?clamp(trunc(Number(value)||0),0,def.max||20):Number(value)>0?1:0}
+// Verified 0.46D sources: PlantList, PlantHarvest, HydroponicHelper,
+// PlantGeneticsHelper, PlantTraitList and ChemicalCompositionHelper.
+const crops={
+ nutrifruit_seed:{name:'Nutrifruit',work:23,yield:5,mineral:150,range:100,effect:1,traits:{yieldRank:2,growthRank:2,resilienceRank:1,nutritiousRank:1,complexGenomeRank:2,infertile:'yes'}},
+ kotton_seed:{name:'Kotton',work:32,yield:9,mineral:350,range:150,effect:1.26,traits:{yieldRank:3,growthRank:-1,resilienceRank:-2}},
+ dream_cap_seed:{name:'Dream Cap',work:28,yield:8,mineral:250,range:75,effect:1.01,traits:{potencyRank:-1,dreamRank:1}},
+ coffee_bean:{name:'Coffee',work:21,yield:8,mineral:250,range:75,effect:1.01,traits:{potencyRank:1,caffeineRank:1,coffeeRank:1}},
+ fillerweed_seed:{name:'Fillerweed',work:11,yield:4,mineral:100,range:100,effect:0,traits:{yieldRank:2,growthRank:2,resilienceRank:3}},
+ hydroreed_seed:{name:'Hydroreed',work:18,yield:0,mineral:100,range:100,effect:0,traits:{}},
+ bloomberry_seed:{name:'BloomBerry',work:18,yield:8,mineral:200,range:75,effect:1.25,traits:{perennial:1}}
+};
+const harvestFields=[{id:'seedType',label:'Seed type',type:'select',default:'nutrifruit_seed',options:Object.entries(crops).map(([id,c])=>[id,c.name])},
+ ...[['yieldRank','Yield trait: +Bountiful / −Sparse'],['growthRank','Growth trait: +Fast / −Slow'],['resilienceRank','Resilience: +Hardy / −Frail'],['potencyRank','Potency: +Potent / −Weak']].map(([id,label])=>({id,label,type:'number',min:-100,max:100,step:1,hint:'Final trait rank, including innate ranks. Zero removes the trait.'})),
+ {id:'perennial',label:'Perennial trait rank',type:'number',min:0,max:1,step:1},
+  {id:'infertile',label:'Infertile (innate, can be removed)',type:'select',default:'',options:[['','Use seed default'],['yes','Present'],['no','Removed']],hint:'Records whether the Infertile trait is present. Seed-return behavior is not calculated until verified from source.'},
+  {id:'nutritiousRank',label:'Nutritious trait rank',type:'number',min:0,max:100,step:1,hint:'Visible genetic trait. Nutrition changes are not yet modeled.'},
+  {id:'complexGenomeRank',label:'Complex Genome (fixed) rank',type:'number',min:0,max:100,step:1,hint:'Fixed innate trait in the seed tooltip; cannot be edited in-game. Genetic operation complexity is not yet modeled.'},
+ ...[['caffeineRank','Caffeine Production'],['coffeeRank','Coffee Mush Production'],['dreamRank','Dream Cap Mush Production']].map(([id,label])=>({id,label:label+' rank',type:'number',min:0,max:100,step:1})),
+ {id:'initialHealth',label:'Starting crop health',unit:'%',type:'number',min:1,max:100,step:1,default:100},
+ {id:'harvestHealth',label:'Optional known harvest health',unit:'%',type:'number',min:0,max:100,step:1,hint:'Overrides the fixed-water health estimate. Leave blank to project from water and growth cycles.'}];
+scenarioFields.Hydroponic.push(...harvestFields);
+ function getGrowthWork(ctx={}){
+  const c=crops[ctx.seedType||'nutrifruit_seed'];if(!c)return null;
+  const rank=Number(ctx.growthRank??c.traits.growthRank??0),perennial=Number(ctx.perennial??c.traits.perennial??0);
+  if(!Number.isFinite(rank)||!Number.isFinite(perennial))return null;
+  const scale=Math.pow(Math.abs(rank),.75),pct=Math.max(-99.99,25*Math.sign(rank)*scale);
+  return Math.max(1,roundEven(c.work/((1+pct/100)*(perennial?.8:1))));
+ }
+ function projectHarvest(ctx,q,progress,count){
+ const id=ctx.seedType||'nutrifruit_seed',c=crops[id];if(!c)throw Error('Select a valid seed type.');
+ const val=(key,def,min=-100,max=100)=>{const n=Number(ctx[key]??def);if(!Number.isFinite(n)||n<min||n>max)throw Error('Invalid harvest input: '+key);return n;};
+ const rank=key=>val(key,c.traits[key]||0),scale=r=>Math.pow(Math.abs(r),.75),pctRank=(p,r)=>Math.max(-99.99,p*scale(r)),mult=(key,p)=>1+pctRank(p*Math.sign(rank(key)),rank(key))/100;
+ const perennial=val('perennial',c.traits.perennial||0,0,1),growth=mult('growthRank',25)*(perennial?.8:1),work=Math.max(1,roundEven(c.work/growth));
+  const remaining=ctx.workTarget!==undefined&&ctx.workTarget!==''?val('workTarget',work,0,1000000):work;
+  const cycles=progress>0?Math.ceil(remaining/progress):null;
+ const mix=ctx.waterMix&&typeof ctx.waterMix==='object'?ctx.waterMix:{};
+ const waterKeys=['water','mineral','heavy','chemical','organic','physical'];
+ const parts=Object.fromEntries(waterKeys.map(k=>[k,Number(mix[k]||0)]));
+ if(Object.values(parts).some(v=>!Number.isFinite(v)||v<0||v>100))throw Error('Water composition values must be between 0 and 100%.');
+ const totalParts=Object.values(parts).reduce((a,b)=>a+b,0);
+ const mixtureReady=Math.abs(totalParts-100)<0.001&&parts.water>0&&Number(ctx.waterVolumeMl)>0;
+ const purity=parts.water,minerals=parts.mineral;
+ const dirt=parts.heavy+parts.chemical+parts.organic;
+ const sensitivity=mult('resilienceRank',-30);
+ const exposure=mixtureReady?roundEven(Math.trunc(Math.max(0,dirt)*10000/purity)*sensitivity):0;
+ const damage=exposure<=10?0:exposure<=15?15:exposure<=20?20:exposure<=25?30:exposure<=30?40:exposure<=40?60:exposure<=60?80:exposure<=100?160:exposure<=200?320:640;
+ const mineralRatio=mixtureReady?Math.trunc(minerals*10000/purity):0;
+ const nutrientDamage=mixtureReady?(mineralRatio<c.mineral-c.range?100:mineralRatio>c.mineral+c.range?50:0):0;
+ const loss=nutrientDamage+Math.trunc(damage*c.effect),initial=val('initialHealth',100,1,100);
+ const overridden=ctx.harvestHealth!==undefined&&ctx.harvestHealth!=='';
+ const health=overridden?val('harvestHealth',100,0,100):!mixtureReady||cycles===null?null:Math.floor(Math.max(0,initial*100-loss*cycles*progress)/100);
+ const base=roundAway(c.yield*mult('yieldRank',20)*(perennial?.75:1)),adjusted=roundAway(base*(1+Math.trunc(q/2)/100));let n=adjusted;if(id==='nutrifruit_seed')n+=count('nutrifruit');if(id==='dream_cap_seed')n+=2*count('neutralizer');if(id==='fillerweed_seed')n+=count('filler')?4:0;
+ const notes=[...(mixtureReady?[]:['Water Info is incomplete. Enter a 100% mixture with some Water and a positive total volume, or supply known harvest health.']),...(parts.physical>0?['Physical sediment is excluded from modeled contaminant health damage, matching the original Hydroponics water calculation.']:[]),'Mixed heavy metals, chemical contaminants and organic waste are combined for this conditional health model; component-specific damage has not been independently verified.','Conditional first harvest: water composition is held constant; adequate power, water volume, space and nutrient replenishment are assumed. Purifying/polluting traits, water depletion and ref fruiting are not simulated. Water composition affects crop health, not a direct transfer of tank contaminants into produce.'];
+ if(health===null)return {c,work,remaining,cycles,health,notes,outputs:[],chemistry:{},complete:false};
+ if(health<=0)return {c,work,remaining,cycles,health,notes:[...notes,'Crop does not survive this growing scenario; no harvest.'],outputs:[],chemistry:{},complete:true};
+ const reduce=id==='kotton_seed'||id==='dream_cap_seed'||id==='coffee_bean',factor=reduce?(health<=15?.5:health<=30?(id==='coffee_bean'?.6:.65):health<=50?(id==='coffee_bean'?.7:.8):health<=70?(id==='coffee_bean'?.8:.9):1):1;
+ const counts=[...new Set([Math.floor(n*factor),Math.ceil(n*factor)])];if(counts.length>1)notes.push('Health reduction uses stochastic rounding: quantity is a range.');
+ function split(num){let s={small:0,normal:0,large:0,huge:0};if(id==='hydroreed_seed')return {filters:count('filter')};if(id==='fillerweed_seed')return {normal:Math.max(1,num-1),small:1};if(id==='coffee_bean'||id==='bloomberry_seed')return {normal:Math.max(1,num)};if(health<=15)s.small=num;else if(health<=30){s.small=Math.trunc(num*.7);s.normal=num-s.small;}else if(health<=50){s.small=Math.trunc(num*.3);s.normal=num-s.small;}else if(health<=70)s.normal=num;else if(health<=80){s.normal=Math.trunc(num*.8);s.large=num-s.normal;}else if(health<=90){s.normal=Math.trunc(num*.3);s.large=num-s.normal;}else if(id!=='nutrifruit_seed'||health<=95)s.large=num;else if(health<=99&&Math.trunc(q/2)<=50){s.large=Math.trunc(num*.5);s.huge=num-s.large;}else s.huge=Math.max(num,0);return s;}
+ const outputs=counts.map(x=>split(x));let outputName=c.name;if(id==='dream_cap_seed')outputName=count('neutralizer')?'Meal Cap':count('nightmare')?'Nightmare Cap':'Dream Cap';if(id==='kotton_seed'&&count('loom'))outputName='Kotton Fabric';
+ const chemistry={};const add=(k,v)=>chemistry[k]=(chemistry[k]||0)+v;
+ // Report ranges as separate complete batch compositions, not averaged outputs.
+ function chemFor(out){const batch={};for(const [size,qty]of Object.entries(out)){if(!qty)continue;let item={};const set=(map,ratio)=>{for(const[k,v]of Object.entries(map))item[k]=roundEven(Math.fround(Math.fround(v)*Math.fround(ratio))*1000);};
+ if(id==='nutrifruit_seed')set({water:78.55,starch:17.33,protein:2,sugar:.67,mineral:.67,organic_waste:.33,microbe:.33,physical_contaminant:.12},{small:150,normal:250,large:400,huge:800}[size]/100);
+ if(id==='coffee_bean')set({water:2,fat:5,coffee_mush:16.15,caffeine:2.75,physical_contaminant:5,protein:5},80/50);
+ if(id==='dream_cap_seed'){if(outputName==='Nightmare Cap')set({nightmare_cap_mush:18,water:8,protein:2,mineral:.5,microbe:5,physical_contaminant:2},1);else set({[count('neutralizer')?'plant_matter':'dream_cap_mush']:count('neutralizer')?22:27.333,water:4,protein:2,mineral:.5,microbe:2,physical_contaminant:2},{small:20.5,normal:32.5,large:75}[size]/32.5);}
+ for(const[key,liquid,ml]of [['caffeineRank','caffeine',2],['coffeeRank','coffee_mush',10],['dreamRank',outputName==='Nightmare Cap'?'nightmare_cap_mush':'dream_cap_mush',2]]){const r=rank(key);if(r>0&&!(key==='dreamRank'&&count('neutralizer')))item[liquid]=(item[liquid]||0)+roundEven(ml*scale(r)*1000);}
+ const potency=mult('potencyRank',25);for(const liquid of ['caffeine','coffee_mush','dream_cap_mush','nightmare_cap_mush']){const key=liquid==='caffeine'?'caffeineRank':liquid==='coffee_mush'?'coffeeRank':'dreamRank';if(rank(key)>0&&item[liquid])item[liquid]=roundEven(item[liquid]*potency);}
+ for(const[k,v]of Object.entries(item))batch[k]=(batch[k]||0)+v*qty;
+ }return batch;}
+ if(['fillerweed_seed','bloomberry_seed','kotton_seed','hydroreed_seed'].includes(id))notes.push('This output has no verified native extractable liquid contents; listed liquids come from selected production traits, not inferred nutrition or water contamination.');
+ if(ctx.infertile==='no'||ctx.infertile==='yes'||Number(ctx.nutritiousRank??c.traits.nutritiousRank??0)>0||Number(ctx.complexGenomeRank??c.traits.complexGenomeRank??0)>0)notes.push('Infertile, Nutritious and Complex Genome traits are editable but their effects on seed return, nutrition and DNA operations are not calculated pending verification.');
+  if(id==='bloomberry_seed')notes.push('Berry condition is random: health ≤25 gives −2/−1 at 55/45%; ≤55 gives −2/−1/+1 at 25/45/30%; ≤85 gives −1/+1/+2 at 25/45/30%; higher gives +1/+2 at 40/60%.');
+ return {c,outputName,work,remaining,cycles,health,loss,baseYield:base,qualityExtra:adjusted-base,moduleExtra:n-adjusted,outputs,chemistry:outputs.map(chemFor),notes,complete:true};
+}
+
+function evalMachine(machineId,params={}){
+ const m=machines.find(x=>x.id===machineId);if(!m)throw Error('Unknown machine');
+ const p=Number(params.performance??0),e=Number(params.efficiency??0),q=Number(params.quality??0),ctx=params.scenario||{};
+ if(![p,e,q].every(n=>Number.isFinite(n)&&Number.isInteger(n)&&Math.abs(n)<=100000))throw Error('Enter whole-number stat percentages between −100000 and 100000.');
+ const values={performance:p,efficiency:e,quality:q},counts={};
+ for(const x of moduleFor(machineId))counts[x.id]=norm(x,params.modules?.[x.id]);
+ const count=id=>counts[id]||0;
+ let metrics=[],details=[],warnings=[],raw={};
+ const metric=(id,label,value,unit='',explain='',precision=0)=>{metrics.push({id,label,value,unit,explain,precision});raw[id]=value;};
+ const detail=t=>details.push(t),warn=t=>warnings.push(t);
+ let energy=m.base.energy;
+ if(energy!==undefined){
+  let draw;
+  if(machineId==='AgeWell')draw=trunc(energy-trunc(energy*e/2)/100)-trunc(energy*p/2/100);
+  else if(machineId==='DealMaker')draw=trunc(energy-trunc(energy*(e+p)/100));
+  else draw=trunc(energy-trunc(energy*e/100));
+  energy=Math.max(1,draw);
+  metric('energy','Energy per effective cycle',energy,'kJ','Base '+m.base.energy+' kJ, modified by applicable stat totals; paid only on a successful powered action.');
+ }
+ if(m.base.progress!==undefined){const n=m.base.progress,ratio=m.base.pr||1,prog=ratio===1?n+trunc(n*p/100):trunc(n+trunc(n*p/ratio)/100);
+  metric('progress','Progress per cycle',prog,'points','Base '+n+' points; Performance conversion ratio '+ratio+'.');
+  if(prog<=0)warn('Progress is not positive with these stats; a finite completion time cannot be inferred.');
+ }
+ switch(machineId){
+ case 'Alarme':{
+  let displayed=Math.max(0,50+p);metric('stop','Displayed prevention rate',displayed,'%','50 + Performance, floored at 0; this is the display, not an unconditional chance of burglary.');
+  metric('intercept','Interception roll success',clamp(displayed+1,0,100),'%','During the eligible 0–99 insurance roll, the displayed rate plus one passes this check.');
+  if(count('transmitter'))detail('Transmitter enabled: each DISTINCT selected eligible faction receives +1 reputation when the active alarm’s insurance handler actually processes it. Duplicate transmitters for one faction do not stack.');
+  detail('Multiple alarms do not add prevention rates. The handler uses the first qualifying non-broken alarm.');break;
+ }
+ case 'DealMaker':metric('chance','Bargaining chance increase',Math.max(0,10+trunc(q/10)),'percentage points','10 + trunc(Quality / 10); added to visit-specific bargaining odds, not final chance.');detail('Performance and Efficiency both reduce power. The device activates once per customer visit when powered.');break;
+ case 'Projector':metric('attraction','Projection attractiveness',Math.max(0,100+trunc(q/2)+trunc(p/4)),'points','max(0, 100 + trunc(Quality/2) + trunc(Performance/4)).');detail('This is the projector’s assigned attractiveness bonus, not a forecast of visitors or sales. Multiple projectors overwrite rather than add.');break;
+ case 'AgeWell':{
+  const steps=1+Math.floor(Math.max(0,q)/125);metric('aging','Extra aging steps per bottle',steps,'steps','1 + floor(max(0, Quality) / 125).');
+  metric('value','Added base value per eligible bottle',3*steps,'credits','Each extra aging step adds 3 internal base credits; natural aging runs separately.');
+  detail('One power draw ages all eligible finished Bloomberry wine bottles in the bay; it does not increase wine quality grade.');break;
+ }
+ case 'MoistureFarm':{
+  let farms=Number(params.activeFarms??1);if(!Number.isInteger(farms)||farms<1||farms>100)throw Error('Active farm count must be a whole number from 1 to 100.');
+  const microliters=Math.max(0,trunc(850000*(100+p)/100));const shared=roundEven(microliters/(1+0.25*(farms-1)));
+  metric('generated','Water before shared-air reduction',microliters/1000,'mL','max(0, trunc(850000 × (100+Performance)/100)) µL.',3);
+  metric('shared','Per-farm output after shared air',shared/1000,'mL','Nearest-even µL rounding after dividing by [1+0.25×(N−1)]. Actual transfer may be lower.',3);
+  const grades=[[-Infinity,'Gutterflow','35.00–89.99%'],[-50,'Rustwater','90.00–95.99%'],[0,'Ghostwater','96.00–97.99%'],[50,'Basewater','98.00–98.99%'],[100,'High-Quality Water','99.00–99.89%'],[150,'Pure Water','99.90–99.99%']];const g=grades.reduce((a,b)=>q>=b[0]?b:a,grades[0]);raw.grade=g[1];raw.purityRange=g[2];
+  detail('Water grade: '+g[1]+' (sampled purity '+g[2]+'). Not a guaranteed exact purity.');
+  const free=scenarioNumber(ctx,'freeSpaceMl',0,500000);if(free!==null)metric('transferCap','Maximum delivered before filtering',Math.min(shared,roundEven(free*1000))/1000,'mL','min(per-farm shared-air output, receiving container free space); a filter can further reduce actual delivery.',3);
+  detail('The N count includes qualifying owned farms with valid power and container space; filling/filtering may reduce delivery.');break;
+ }
+ case 'WaterPurifier':{
+  const coeff=q>=200?0:q>=100?.1:q>=75?.2:q>=50?.35:q>=25?.65:q>=15?.85:1;
+  const target=(10000-roundEven(99*coeff))/100;
+  metric('target','Maximum target purity',target,'%','Stepwise Quality thresholds (15/25/50/75/100/200); this is a ceiling, not achieved purity.',2);
+  const vol=scenarioNumber(ctx,'volumeMl',.001,500000),purity=scenarioNumber(ctx,'purityPct',0,100);
+  if(vol!==null&&purity!==null){const w=purifierModel(vol,purity,p,q);raw.purifier=w;
+   metric('startingDirt','Starting non-Water components',w.startingImpurity/1000,'mL','Inferred from total volume and starting purity; all non-Water components enter the purity denominator.',3);
+   metric('removalBudget','Maximum nightly removal budget',w.budget/1000,'mL','Dirt multiplier '+w.D.toFixed(3)+' × base '+(w.B/1000).toFixed(3)+' mL × Performance factor, with µL truncation. 10 L caps only the base-volume term.',3);
+   metric('removed','Expected contaminants removed',w.removed/1000,'mL','min(removal budget, starting non-Water volume minus allowed target residue). Requires Water, eligible container and adequate power. Removed material becomes Water.',3);
+   metric('remainingDirt','Contaminants remaining',w.remaining/1000,'mL','All other non-Water components combined after this modeled treatment.',3);
+   metric('finalPurity','Purity after one treatment',w.finalPct,'%','Purity is floored to 0.01% from the predicted Water/total µL ratio, not assumed to reach the ceiling.',2);
+   const types=[['physicalMl','Physical Contaminant'],['microbesMl','Microbes'],['organicMl','Organic Waste'],['mineralsMl','Mineral'],['heavyMetalMl','Heavy Metal'],['chemicalsMl','Chemical Contaminant']];
+   if(types.some(([key])=>ctx[key]!==undefined&&ctx[key]!==null&&ctx[key]!=='')){
+    const input=types.map(([key,label])=>({key,label,uL:roundEven((scenarioNumber(ctx,key,0,500000)||0)*1000)}));
+    const assigned=input.reduce((sum,x)=>sum+x.uL,0);
+    if(assigned!==w.startingImpurity)warn('Component breakdown incomplete: entered '+(assigned/1000).toFixed(3)+' mL of '+(w.startingImpurity/1000).toFixed(3)+' mL non-Water liquid. Total cleanup remains calculated, but the per-component amounts are withheld until all non-Water material is accounted for.');
+    else{let left=w.removed;for(const comp of input){if(comp.uL<=0)continue;const cleaned=Math.min(comp.uL,left);left-=cleaned;
+      metric('remove_'+comp.key,comp.label+' removed',cleaned/1000,'mL','Priority-ordered whole-µL removal: '+comp.label+' before later components, while the global removal limit lasts.',3);
+     }
+     detail('Component cleanup follows the documented priority for these six species. The split is conditional on the entered six amounts being the complete non-Water mixture, with no alcohol, medicine, extracts, microplastics or other components.');
+    }
+   }
+   if(!w.removed)warn('No effective purifier treatment for this scenario. No energy is spent when the machine has nothing to remove.');
+  }else detail('Enter liquid volume AND starting purity under Treatment scenario to calculate contamination removal, remaining contaminants and final purity.');
+  detail('This is TOTAL contamination removed. Which specific component is cleaned first depends on the liquid mixture: large solids → microbes/organic matter → smaller chemicals; Mineral → Heavy Metal → Chemical Contaminant are last. A full per-component prediction requires actual composition.');
+  detail('Treatments replace removed contaminants with equal-volume Water. Effective treatments consume the listed kJ, provided an owned container and enough power are available.');break;
+ }
+ case 'Evaporator':{
+  const budget=roundEven(300000*Math.max(0,1+p/100));
+  metric('budget','Evaporation allowance',budget/1000,'mL','round-to-even(300000 × max(0,1 + Performance/100)) µL.',3);
+  metric('recovery','Vapor recovery fraction',clamp(q,0,100),'%','clamp(Quality, 0, 100)%; applied to eligible evaporated components if a receiver is fitted.');
+  if(count('solvent'))detail('Solvent Recovery enabled: only Alcohol is collected. Water and Lipobond Agent still evaporate from the source.');
+  else detail('Without Solvent Recovery, recovered vapor may contain multiple evaporative components.');
+   const species=[['waterMl','Water'],['alcoholMl','Alcohol'],['lipobondMl','Lipobond Agent']];
+   const specified=species.some(([key])=>ctx[key]!==undefined&&ctx[key]!==null&&ctx[key]!=='');
+   if(specified){
+    const input=species.map(([key,name])=>({key,name,ul:roundEven((scenarioNumber(ctx,key,0,500000)||0)*1000)}));
+    const total=input.reduce((sum,x)=>sum+x.ul,0);
+    const evaporated=Math.min(budget,total);
+    metric('volatileTotal','Total volatile mixture',total/1000,'mL','Water + Alcohol + Lipobond Agent.',3);
+    metric('actualEvaporated','Evaporated in modeled cycle',evaporated/1000,'mL','Proportionally modeled removal across the entered volatile components.',3);
+    // Distribute exact integer µL so component totals add up to the overall cycle amount.
+    const fractions=input.map(x=>({...x,removed:total>0?Math.floor(evaporated*x.ul/total):0,remainder:total>0?(evaporated*x.ul)%total:0}));
+    let extra=evaporated-fractions.reduce((sum,x)=>sum+x.removed,0);
+    for(const x of [...fractions].sort((a,b)=>b.remainder-a.remainder))if(extra-->0)x.removed++;
+    const recoverFraction=clamp(q,0,100)/100;
+    const solvent=Boolean(count('solvent'));
+    let recovered=0;
+    for(const x of fractions){
+     metric('evap_'+x.key,x.name+' evaporated',x.removed/1000,'mL','Modeled proportional share of the evaporated total.',3);
+     const potential=(solvent&&x.key!=='alcoholMl')?0:roundEven(x.removed*recoverFraction);
+     recovered+=potential;
+     metric('recover_'+x.key,x.name+' potentially recovered',potential/1000,'mL',solvent&&x.key!=='alcoholMl'?'Excluded by Solvent Recovery.':'Before receiver capacity and other constraints.',3);
+    }
+    metric('volatileRemaining','Volatile liquid remaining', (total-evaporated)/1000,'mL','Remaining combined Water, Alcohol and Lipobond Agent.',3);
+    metric('recoverTotal','Potential distillate recovered',recovered/1000,'mL','Assumes a valid receiver with enough free capacity; not guaranteed.',3);
+   }else{
+    const legacy=scenarioNumber(ctx,'volatileMl',0,500000);
+    if(legacy!==null){metric('actualEvaporated','Evaporated in modeled cycle',Math.min(budget,roundEven(legacy*1000))/1000,'mL','Legacy combined-volume estimate. Specify each liquid to calculate a component breakdown.',3);detail('Legacy preset: '+legacy+' mL combined volatile liquid was saved without a component breakdown. Enter Water, Alcohol and/or Lipobond Agent to replace this total.');}
+   }
+   detail('Component evaporation is proportionally modeled and distributed in whole µL. Recoverable amounts are estimates before receiver limits. Solvent Recovery admits only Alcohol to the distillate, but still removes other volatile liquids from the source.');break;
+ }
+ case 'Furnace':{
+  let off=trunc(q/100)-(count('blast')?1:0);
+  metric('offset','Ingot purity level offset',off,'levels','trunc(Quality/100)'+(count('blast')?' − 1 Blast penalty':'')+'. This is not the final ingot purity tier.');
+  metric('ingots','Metal ingots per successful batch',count('blast')?2:1,'ingots',count('blast')?'3 eligible metal inputs':'2 eligible metal inputs');
+  if(count('junk'))detail('Junk Processing: when normal smelting does not occur, 6 Junk → 4 Scrap Metal; a second copy does not increase output.');
+  const size=count('blast')?3:2,ore=scenarioNumber(ctx,'oreCount',0,size,true),flux=ctx.flux??'none';
+  if(!['none','basic','advanced'].includes(flux))throw Error('Choose a valid flux type.');
+  if(ore!==null){const adj=(flux==='none')?off:Math.max(1,off);const rank=clamp(1+Math.floor(2*ore/size)+adj,0,5),grades=['Very Low','Low','Fair','High','Very High','Perfect'];
+   raw.finalIngotPurity=grades[rank];raw.finalIngotRank=rank;
+   metric('ingotRank','Finished ingot purity',rank,'','Level '+rank+' of 5 = '+grades[rank]+'. From Low + floor(2×Metal Ore/'+size+') + adjusted offset '+adj+', clamped to Very Low…Perfect.');metrics[metrics.length-1].display=grades[rank];
+   detail('Modeled final ingot purity: '+grades[rank]+'. '+(flux==='basic'&&off<1?'One Basic Flux consumed to raise offset to +1.':flux==='advanced'?'Advanced Flux sets minimum offset +1 and is not consumed.':'Flux does not change the offset in this case.'));
+  }else detail('Select Metal Ore count and optional flux to calculate final ingot purity, not just its offset.');
+  detail('Performance does not add extra smelting actions. A powered batch requires eligible materials and output space.');break;
+ }
+ case 'Hydroponic':{
+  metric('qualityAdjustment','Harvest count adjustment',trunc(q/2),'%','trunc(Quality / 2), applied to the seed’s genetically modified base harvest before plant-specific rules.');
+  if(count('nutrifruit'))detail('Nutrifruit harvest: +'+count('nutrifruit')+' items from '+count('nutrifruit')+' specialist module(s).');
+  if(count('neutralizer'))detail('Dream Cap Neutralizer: +'+2*count('neutralizer')+' before health reduction; makes Meal Caps and overrides Nightmare.');
+  if(count('nightmare'))detail(count('neutralizer')?'Nightmare is overridden by Neutralizer.':'Dream Cap Nightmare changes an eligible Dream Cap crop into Nightmare Caps.');
+  if(count('loom'))detail('Kotton Auto Loom converts Kotton Fiber into fabric once, regardless of how many looms are installed.');
+  if(count('filler'))detail('Fillerweed Production: +4 Fillerweed once; returned seeds suppressed.');
+  if(count('filter'))detail('Hydroreed: '+count('filter')+' water filter(s) at eligible harvest.');
+  if(count('smuggler'))detail('Smuggler clears the growing seed’s contraband status during effective growth; final products are separately evaluated.');
+
+  const harvest=projectHarvest(ctx,q,raw.progress,count);raw.harvest=harvest;
+  metric('harvestWork','Genetically adjusted growth work',harvest.work,'points','First harvest, before entered remaining-work override.');
+  if(harvest.cycles!==null)metric('harvestCycles','Cycles remaining',harvest.cycles,'cycles','One cycle normally occurs daily; boosting may trigger additional cycles.');
+  if(harvest.health!==null)metric('harvestHealth','Projected crop health',harvest.health,'%','Known harvest health override, otherwise Fixed-water exposure is applied per progress point, including full progress on the finishing cycle.');
+  if(harvest.outputs.length){const totals=harvest.outputs.map(o=>Object.values(o).reduce((a,b)=>a+b,0));metric('harvestQuantity','Projected '+harvest.outputName+' quantity',Math.min(...totals),'items','Produce only. Returned planting seeds are not included.');metrics[metrics.length-1].display=Math.min(...totals)===Math.max(...totals)?String(totals[0]):Math.min(...totals)+'–'+Math.max(...totals);
+   for(let i=0;i<harvest.outputs.length;i++)detail((harvest.outputs.length>1?'Outcome '+(i+1)+': ':'Crop quality: ')+Object.entries(harvest.outputs[i]).filter(([,n])=>n>0).map(([size,n])=>n+' '+size).join(', '));
+   const liquids=[...new Set(harvest.chemistry.flatMap(batch=>Object.keys(batch)))];for(const liquid of liquids){const amounts=harvest.chemistry.map(batch=>(batch[liquid]||0)/1000);metric('crop_'+liquid,liquid.replaceAll('_',' ')+' in harvest',Math.min(...amounts),'mL','Extractable whole-crop amount after selected seed production and potency traits. Not a nutrition percentage.',3);if(Math.min(...amounts)!==Math.max(...amounts))metrics[metrics.length-1].display=Math.min(...amounts).toFixed(3)+'–'+Math.max(...amounts).toFixed(3);}
+   if(!liquids.length)detail('Chemical composition: no extractable liquid components for this selected output and trait configuration.');
+  }else if(harvest.health===0)metric('harvestQuantity','Projected crop quantity',0,'items','Crop dies under this scenario.');
+  for(const note of harvest.notes)detail(note);
+  detail('Chemical amounts describe extractable liquid contents; percentages below are shares of these modeled liquids, not dry mass.');
+  if(harvest.chemistry.length)for(const [i,batch]of harvest.chemistry.entries()){const total=Object.values(batch).reduce((a,b)=>a+b,0);if(total>0)detail('Composition'+(harvest.chemistry.length>1?' outcome '+(i+1):'')+': '+Object.entries(batch).map(([k,v])=>k.replaceAll('_',' ')+' '+(100*v/total).toFixed(2)+'%').join(', '));}
+break;
+ }
+ case 'DnaManipulator':{
+  metric('qualityAdjustment','Quality adjustment for DNA operations',trunc(q/2),'%','trunc(Quality / 2); not itself a trait extraction success probability.');
+  for(const x of moduleFor(machineId).filter(m=>count(m.id)))detail(x.name+': '+x.description);
+  detail('Actual gene changes, probability and trait selection require the seed and disk operation.');break;
+ }
+ case 'Printer':{
+  metric('qualityAdjustment','Print quality adjustment',trunc(q/4),'%','trunc(Quality / 4); applied where a blueprint uses machine quality.');
+  metric('meleeExtra','Extra melee items',count('melee'),'items','+1 per Melee Batch module, for eligible melee blueprints only.');
+  detail(count('cnc')&&count('metal')?'CNC + Metal modules installed: eligible frame and gun-part printing is unlocked.':'Frames/gun parts: CNC and Metal capability modules must both be installed when required.');
+  detail('Blueprint determines input materials, required work and produced item stats; no finished weapon quality is inferred here.');break;
+ }
+ case 'Desequencer':{
+  const key=ctx.cardTier??'';if(key&&!Object.prototype.hasOwnProperty.call(codeWork,key))throw Error('Choose a valid Desequencer chip.');
+  if(key){const target=codeWork[key],prog=raw.progress;metric('targetWork','Selected chip work requirement',target,'points','Work target for '+key+' keycard chip.');
+   if(prog>0){const cycles=Math.ceil(target/prog);metric('cycles','Powered cycles to complete',cycles,'cycles','ceil('+target+' / '+prog+') = nights of successful processing, counting startup night.');metric('totalEnergy','Energy to complete at current stats',cycles*energy,'kJ','Powered cycles × current energy per cycle, if stats and power remain unchanged.');}
+   else warn('Progress is non-positive: job has no finite completion time at these stats.');
+  }
+  detail('Quality has no effect on this device. Insert a matching chip and Access Keycard; an occupied output or insufficient power pauses work.');break;
+ }
+ case 'Blender':{
+  const loss=[35,20,10,5,0][count('chem')];metric('loss','Blend component loss',loss,'%','Fixed by Chemical Equipment Module count: 35/20/10/5/0%.');
+  metric('retained','Component retained before capacity overflow',100-loss,'%','Applied separately to each component with µL rounding; not a final drug purity.');
+  const v=scenarioNumber(ctx,'componentMl',0,500000);if(v!==null){const mic=roundEven(v*1000),kept=roundAway(mic*(1-loss/100));metric('componentKept','Retained from sample component',kept/1000,'mL','round-away-from-zero(component µL × (1 − loss rate)); a single component before container capacity limits.',3);metric('componentLost','Lost from sample component',(mic-kept)/1000,'mL','Input component minus retained component, in µL.',3);}
+  detail('Blender does not use the universal Performance/Efficiency/Quality module stat pipeline. Actual mixtures belong in the future Chemistry tool.');break;
+ }
+ case 'ChemFinisher':{
+  const loss=[12,6,3,1,0][count('chem')];metric('contamination','Fraction replaced by Physical Contaminant',loss,'%','0–4 Chemical Equipment Modules: 12/6/3/1/0%; applies to the whole sample, then apportioned among components.');
+  detail('The Finisher takes one fixed-volume sample per Output press. Product potency and exact purity require ingredient composition.');
+  const recipe=ctx.recipe??'';if(recipe&&!Object.prototype.hasOwnProperty.call(recipeVol,recipe))throw Error('Choose a valid Chem Finisher product.');
+  if(recipe){const mic=roundEven(recipeVol[recipe]*1000),lost=trunc(mic*loss/100);metric('recipeVolume','Liquid consumed per item',recipeVol[recipe],'mL','Exact configured total mixture sampled by one successful Output press.',3);
+   metric('physicalAdded','Physical Contaminant added',lost/1000,'mL','trunc(recipe total µL × contamination rate), apportioned across components and replaced by Physical Contaminant.',3);}
+  detail('A product requires no more than 0.1 mL total volatile components in the full input mixture, enough mixture to meet the selected recipe, and output space. The three universal machine stats do not apply.');break;
+ }
+ }
+ if(['DnaManipulator','Printer'].includes(machineId)){
+  const remain=scenarioNumber(ctx,'workTarget',0,1000000,true);
+  if(remain!==null){if(raw.progress>0){const cycles=Math.ceil(remain/raw.progress);metric('workCycles','Powered cycles for remaining work',cycles,'cycles','ceil(remaining work / current positive progress), assuming uninterrupted successful cycles.');metric('workEnergy','Energy for remaining work',cycles*energy,'kJ','Uses current effective-cycle energy × powered cycles, excluding pauses and any job-specific setup costs.');}
+   else warn('Current progress is non-positive; no finite work-cycle estimate.');
+  }
+ }
+ const sources=[m.source];return {machine:m,inputs:values,modules:counts,metrics,details,warnings,raw,sources};
+}
+return {machines,specialist,scenarioFields,moduleFor,evaluate:evalMachine,roundEven,purifierModel,crops,harvestFields,projectHarvest,getGrowthWork};
+});
+</script>
+<script>(function(){'use strict';
+const $=id=>document.getElementById(id),E=window.PSMSC,KEY='psmsc_general_v010',images=window.PSMSC_MACHINE_ART;
+const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}})();
+const state={machine:E.machines.some(m=>m.id===saved.machine)?saved.machine:'Hydroponic',byMachine:saved.byMachine&&typeof saved.byMachine==='object'?saved.byMachine:{},presets:saved.presets&&typeof saved.presets==='object'&&!Array.isArray(saved.presets)?saved.presets:{}};
+const statNames=['performance','efficiency','quality'];
+for(const m of E.machines)if(!state.byMachine[m.id])state.byMachine[m.id]={performance:0,efficiency:0,quality:0,modules:{},activeFarms:1};
+const current=()=>state.byMachine[state.machine];
+for(const m of E.machines){if(!state.byMachine[m.id].scenario||typeof state.byMachine[m.id].scenario!=='object')state.byMachine[m.id].scenario={};}
+function elem(name,cls,content){const x=document.createElement(name);if(cls)x.className=cls;if(content!==undefined)x.textContent=content;return x;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
+function configureWheel(input,step,min,max){
+ // Only wheel over the field changes its value. A normal wheel elsewhere scrolls the page.
+ input.addEventListener('wheel',event=>{
+  // Hover alone must never adjust a value or intercept page scrolling.
+  // The user must explicitly focus the field (click or keyboard navigation).
+  if(document.activeElement!==input)return;
+  event.preventDefault();
+  const currentValue=input.value.trim()===''?0:Number(input.value);
+  if(!Number.isFinite(currentValue))return;
+  const multiplier=event.deltaY<0?1:-1;
+  const precision=step<1?Math.max(0,Math.ceil(-Math.log10(step))):3;
+  const next=Math.max(min,Math.min(max,Number((currentValue+multiplier*step).toFixed(precision))));
+  input.value=String(next);input.dispatchEvent(new Event('input',{bubbles:true}));
+ },{passive:false});
+ input.addEventListener('keydown',event=>{
+  if(event.key!=='ArrowUp'&&event.key!=='ArrowDown')return;
+  event.preventDefault();
+  const currentValue=input.value.trim()===''?0:Number(input.value);if(!Number.isFinite(currentValue))return;
+  const multiplier=event.key==='ArrowUp'?1:-1;
+  const precision=step<1?Math.max(0,Math.ceil(-Math.log10(step))):3;
+  input.value=String(Math.max(min,Math.min(max,Number((currentValue+multiplier*step).toFixed(precision)))));
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+}
+
+
+// Component wheel and arrow edits always adjust 0.01 percentage points,
+// regardless of the display unit. This avoids a volume-dependent precision drift.
+function configureWaterMixWheel(input,sc,key){
+ const adjust=(direction)=>{
+  const volume=Number(sc.waterVolumeMl)||0;
+  if(sc.waterUnit==='ml'&&volume<=0)return;
+  const existing=Number(sc.waterMix[key])||0;
+  const next=Math.max(0,Math.min(100,Math.round(existing*100+direction)/100));
+  input.value=String(Number((sc.waterUnit==='percent'?next:next*volume/100).toFixed(6)));
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+ };
+ input.addEventListener('wheel',event=>{if(document.activeElement!==input)return;event.preventDefault();adjust(event.deltaY<0?1:-1);},{passive:false});
+ input.addEventListener('keydown',event=>{
+  if(event.key!=='ArrowUp'&&event.key!=='ArrowDown')return;
+  event.preventDefault();adjust(event.key==='ArrowUp'?1:-1);
+ });
+}
+
+
+const PRESET_FORMAT='psmsc/presets/1';
+const MAX_PRESETS=6;
+const selectedSlot={};
+const validMachine=id=>E.machines.some(m=>m.id===id);
+const jsonClone=value=>JSON.parse(JSON.stringify(value));
+function cleanConfig(config){
+ if(!config||typeof config!=='object'||Array.isArray(config))throw Error('Invalid machine configuration.');
+ const cfg={performance:0,efficiency:0,quality:0,modules:{},activeFarms:1,scenario:{}};
+ for(const stat of statNames){const n=Number(config[stat]??0);if(!Number.isFinite(n)||!Number.isInteger(n)||Math.abs(n)>100000)throw Error('Invalid machine stats.');cfg[stat]=n;}
+ if(config.modules!=null){if(typeof config.modules!=='object'||Array.isArray(config.modules))throw Error('Invalid specialist modules.');for(const [key,value]of Object.entries(config.modules)){if(!/^[a-zA-Z][\w-]{0,70}$/.test(key))throw Error('Invalid module name.');const n=Number(value);if(!Number.isInteger(n)||n<0||n>100)throw Error('Invalid module quantity.');cfg.modules[key]=n;}}
+ if(config.scenario!=null){if(typeof config.scenario!=='object'||Array.isArray(config.scenario))throw Error('Invalid scenario.');for(const [key,value] of Object.entries(config.scenario)){if(!/^[a-zA-Z][\w-]{0,70}$/.test(key))throw Error('Invalid scenario key.');if(typeof value==='number'&&Number.isFinite(value)&&Math.abs(value)<=1000000)cfg.scenario[key]=value;else if(typeof value==='string'&&value.length<=100)cfg.scenario[key]=value;
+   else if(key==='waterMix'&&value&&typeof value==='object'&&!Array.isArray(value)){
+    const allowed=['water','mineral','heavy','chemical','organic','physical'];
+    if(Object.keys(value).some(k=>!allowed.includes(k)))throw Error('Invalid mixture component.');
+    const clean={};for(const k of allowed){const n=Number(value[k]??0);if(!Number.isFinite(n)||n<0||n>100)throw Error('Invalid mixture value.');clean[k]=n;}cfg.scenario.waterMix=clean;
+   }else if(typeof value==='boolean'&&key==='waterLegacyConverted')cfg.scenario[key]=value;
+   else throw Error('Invalid scenario value.');}}
+ const farms=Number(config.activeFarms??1);if(!Number.isInteger(farms)||farms<1||farms>100)throw Error('Invalid active farm count.');cfg.activeFarms=farms;
+ return cfg;
+}
+function presetList(machine=state.machine){
+ if(!Array.isArray(state.presets[machine]))state.presets[machine]=Array(MAX_PRESETS).fill(null);
+ return state.presets[machine];
+}
+function slotIndex(){return selectedSlot[state.machine]??0;}
+function showPresetStatus(message){$('presetStatus').textContent=message;}
+function renderPresets(){
+ const area=$('presetSlots');area.replaceChildren();const entries=presetList();
+ entries.slice(0,MAX_PRESETS).forEach((item,i)=>{
+  const b=elem('button','preset-slot'+(i===slotIndex()?' selected':'')+(!item?' empty':''));b.type='button';b.setAttribute('aria-pressed',String(i===slotIndex()));b.title=item?item.name:'Empty slot '+(i+1);
+  b.append(elem('span','',String(i+1)),elem('small','',item?item.name:'Empty'));b.addEventListener('click',()=>{selectedSlot[state.machine]=i;renderPresets();showPresetStatus(item?'Selected '+item.name+'. Click Load to apply.':'Empty slot '+(i+1)+'. Click Save to slot.');});area.append(b);
+ });
+ const filled=Boolean(entries[slotIndex()]);$('presetLoad').disabled=!filled;$('presetDelete').disabled=!filled;$('presetRename').disabled=!filled;
+}
+function applyPreset(){const item=presetList()[slotIndex()];if(!item)return;state.byMachine[state.machine]=cleanConfig(item.config);setMachine(state.machine);showPresetStatus('Loaded '+item.name+'. Your saved copy was not changed.');}
+function savePreset(){const entries=presetList(),i=slotIndex(),existing=entries[i];
+ if(existing&&!confirm('Overwrite preset "'+existing.name+'" with the current machine settings?'))return;
+ const input=prompt('Name this preset:',existing?.name||'Preset '+(i+1));if(input===null)return;const name=input.trim();if(!name||name.length>48){alert('Preset name must be 1–48 characters.');return;}
+ entries[i]={name,config:cleanConfig(current())};save();renderPresets();showPresetStatus('Saved '+name+' to slot '+(i+1)+'.');
+}
+function renamePreset(){const entries=presetList(),i=slotIndex(),item=entries[i];if(!item)return;const result=prompt('Rename preset:',item.name);if(result===null)return;const name=result.trim();if(!name||name.length>48){alert('Preset name must be 1–48 characters.');return;}item.name=name;save();renderPresets();showPresetStatus('Renamed preset '+(i+1)+' to '+name+'.');}
+function deletePreset(){const entries=presetList(),i=slotIndex(),item=entries[i];if(!item||!confirm('Delete saved preset "'+item.name+'"? Your active settings will not be changed.'))return;entries[i]=null;save();renderPresets();showPresetStatus('Deleted preset in slot '+(i+1)+'.');}
+function exportPresets(){const data={format:PRESET_FORMAT,version:'0.1.10',presets:{}};for(const m of E.machines)data.presets[m.id]=presetList(m.id).slice(0,MAX_PRESETS);const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='PSMSC-Machine-Presets.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showPresetStatus('Preset backup exported.');}
+async function importPresets(file){try{if(file.size>1024*1024)throw Error('Backup is larger than 1 MB.');const data=JSON.parse(await file.text());if(data.format!==PRESET_FORMAT||!data.presets||typeof data.presets!=='object'||Array.isArray(data.presets))throw Error('Not a PSMSC preset backup.');
+ const imported={};for(const [machine,items]of Object.entries(data.presets)){if(!validMachine(machine)||!Array.isArray(items)||items.length>MAX_PRESETS)throw Error('Invalid machine or too many slots.');imported[machine]=items.map(item=>{if(item===null)return null;if(!item||typeof item.name!=='string'||!item.name.trim()||item.name.length>48)throw Error('Invalid preset name.');return {name:item.name.trim(),config:cleanConfig(item.config)};});}
+ if(!confirm('Import preset backup? This replaces the existing saved slots for machines in the file. Unsaved working settings remain unchanged.'))return;
+ for(const [machine,items]of Object.entries(imported))state.presets[machine]=Array.from({length:MAX_PRESETS},(_,i)=>items[i]??null);
+ save();renderPresets();showPresetStatus('Preset backup imported.');}catch(error){showPresetStatus('Import failed: '+error.message);}finally{$('presetFile').value='';}}
+$('presetLoad').addEventListener('click',applyPreset);$('presetSave').addEventListener('click',savePreset);$('presetRename').addEventListener('click',renamePreset);$('presetDelete').addEventListener('click',deletePreset);
+$('presetsExport').addEventListener('click',exportPresets);$('presetsImport').addEventListener('click',()=>$('presetFile').click());$('presetFile').addEventListener('change',()=>{const file=$('presetFile').files?.[0];if(file)importPresets(file);});
+
+const descriptions={
+ Alarme:['Raises the displayed interception threshold, with a separate +1 in the actual eligible roll.','Reduces energy consumed when the alarm activates.','Not used for the documented prevention formula.'],
+ Blender:['Not used: Blender has chemical equipment rather than P/E/Q universal module totals.','Not used by this machine.','Not used by this machine.'],
+ ChemFinisher:['Not used: Chem Finisher uses chemical equipment count.','Not used by this machine.','Not used by this machine.'],
+ DealMaker:['Reduces action energy together with Efficiency.','Reduces action energy together with Performance.','Increases the extra bargaining chance by trunc(Q/10) percentage points.'],
+ Desequencer:['Increases progress each powered cycle.','Reduces energy each successful cycle.','Not used in this device’s calculation.'],
+ DnaManipulator:['Increases processing progress at a 1:2 conversion.','Reduces energy per cycle.','Half-strength adjustment for eligible DNA operations; actual gene result depends on input.'],
+ Evaporator:['Increases volatile-component evaporation allowance.','Reduces energy per processing action.','Sets the fraction eligible for recovery in an appropriate receiver, 0–100%.'],
+ Furnace:['Does not add smelting actions.','Reduces energy per action.','Every full 100 points shifts the ingot purity offset by a level.'],
+ Hydroponic:['Increases growing progress, with the machine’s 1:2 ratio.','Reduces energy each powered growing cycle.','Harvest count adjustment uses trunc(Q/2), before crop genetics, health and specialist rules.'],
+ MoistureFarm:['Changes generated volume, before air sharing and container limits.','Reduces energy spent when the farm runs.','Selects the grade of generated water; exact purity within that grade is randomized.'],
+ Printer:['Increases work progress per powered cycle.','Reduces printing energy per cycle.','Print quality adjustment uses trunc(Q/4) where the blueprint applies it.'],
+ Projector:['Contributes trunc(P/4) to projector attractiveness.','Reduces overnight energy cost.','Contributes trunc(Q/2) to projector attractiveness.'],
+ WaterPurifier:['Changes removal budget based on starting liquid volume and purity.','Reduces energy per effective treatment.','Selects one of seven purity targets (a ceiling, not an instant result).'],
+ AgeWell:['Reduces power cost at half strength; does not add aging steps.','Reduces power cost at half strength.','Every 125 positive Quality adds one extra aging step per eligible bottle.']
+};
+const WATER_KEYS=[['water','Water'],['mineral','Minerals'],['heavy','Heavy metals'],['chemical','Chemical contaminants'],['organic','Organic waste'],['physical','Physical sediment (optional)']];
+const WATER_PRESETS={empty:{water:0,mineral:0,heavy:0,chemical:0,organic:0,physical:0},pure:{water:100,mineral:0,heavy:0,chemical:0,organic:0,physical:0},example:{water:98,mineral:1.5,heavy:0,chemical:0,organic:0,physical:.5}};
+function setupWater(s){const sc=s.scenario;
+ if(!sc.waterMix||typeof sc.waterMix!=='object'){
+  // One-time conversion from the earlier single-contaminant model, for saved settings and presets.
+  if(sc.waterPurity!==undefined||sc.mineralPct!==undefined){const water=Number(sc.waterPurity??98),mineral=Number(sc.mineralPct??1.5),dirt=Math.max(0,100-water-mineral);const map={heavy_metal:'heavy',chemical_contaminant:'chemical',organic_waste:'organic',physical_contaminant:'physical'};sc.waterMix={...WATER_PRESETS.empty,water,mineral,[map[sc.dirtType]||'physical']:dirt};sc.waterPreset='custom';sc.waterLegacyConverted=true;}
+  else {sc.waterMix={...WATER_PRESETS.empty};sc.waterPreset='empty';}
+ }
+ for(const [k] of WATER_KEYS){if(!Number.isFinite(Number(sc.waterMix[k])))sc.waterMix[k]=0;}
+ if(!Number.isFinite(Number(sc.waterVolumeMl))||Number(sc.waterVolumeMl)<0)sc.waterVolumeMl=0;
+ if(sc.waterUnit!=='ml')sc.waterUnit='percent';
+}
+function renderHydroponic(area,s,fields){setupWater(s);const sc=s.scenario;area.className='hydro-cards';
+ const plant=elem('section','hydro-card'),water=elem('section','hydro-card');plant.append(elem('h3','','🌱 Plant Genetics'),elem('p','small','Crop and genetic traits. Innate values load when seed type changes.'));const plantFields=elem('div','scenario-fields');plant.append(plantFields);
+ const productionDetail=elem('details','trait-details hydro-group-full');productionDetail.append(elem('summary','','Production traits (optional)'));const productionGrid=elem('div','trait-grid');productionDetail.append(productionGrid);
+ const productionKeys=new Set(['potencyRank','caffeineRank','coffeeRank','dreamRank','infertile','nutritiousRank','complexGenomeRank']);
+ const healthKeys=new Set(['initialHealth','harvestHealth']);let healthHeading=false;
+ const waterTitle=elem('h3','','💧 Water Info');water.append(waterTitle,elem('p','small','Enter a complete mixture to estimate crop health. All components start at zero.'));
+ for(const f of fields){const group=elem('div','scenario-field'),label=elem('label','',f.id==='workTarget'?'Remaining work (auto unless edited)':f.label+(f.unit?' ('+f.unit+')':'')),input=elem(f.type==='select'?'select':'input');input.id='sc_'+f.id;label.htmlFor=input.id;
+  if(f.type==='select'){for(const [v,t] of f.options){const opt=elem('option','',t);opt.value=v;input.append(opt);}input.value=sc[f.id]??(f.id==='infertile'?(E.crops[sc.seedType||'nutrifruit_seed']?.traits.infertile||'no'):f.default??'');}
+  else{input.type='number';input.min=String(f.min);input.max=String(f.max);input.step=String(f.step);input.value=sc[f.id]==null?(f.id==='workTarget'?String(E.getGrowthWork(sc)??''):''):String(sc[f.id]);configureWheel(input,1,f.min,f.max);}
+  if(f.hint){const help=elem('span','trait-help','ⓘ');help.title=f.hint;help.setAttribute('aria-label',f.hint);help.tabIndex=0;label.append(help);input.title=f.hint;}
+  group.append(label,input);
+  if(productionKeys.has(f.id))productionGrid.append(group);
+  else{if(healthKeys.has(f.id)&&!healthHeading){plantFields.append(elem('div','hydro-group-title','Crop Health'));healthHeading=true;}
+   plantFields.append(group);}
+  input.addEventListener('input',()=>{if(f.type==='select'){sc[f.id]=input.value;if(f.id==='seedType'){const crop=E.crops[input.value];for(const key of ['yieldRank','growthRank','resilienceRank','potencyRank','perennial','caffeineRank','coffeeRank','dreamRank','nutritiousRank','complexGenomeRank','infertile'])sc[key]=crop.traits[key]??(key==='infertile'?'no':0);delete sc.workTarget;renderScenario('Hydroponic',s);}update();return;}
+   if(input.value===''){delete sc[f.id];update();return;}const v=Number(input.value);if(Number.isFinite(v)&&v>=f.min&&v<=f.max&&(!(f.step===1)||Number.isInteger(v))){sc[f.id]=v;if((f.id==='growthRank'||f.id==='perennial')&&sc.workTarget===undefined)renderScenario('Hydroponic',s);update();}
+  });
+ }
+ plantFields.append(productionDetail);
+ const controls=elem('div','water-controls');const toolbar=elem('div','water-toolbar');
+ const presetGroup=elem('div'),presetLabel=elem('label','','Water preset'),preset=elem('select');presetLabel.htmlFor='waterPreset';preset.id='waterPreset';
+ for(const [id,label] of [['empty','Empty / 0%'],['pure','Pure water (theoretical)'],['example','Example: 98% water (illustrative, NOT verified)'],['custom','Custom mixture']]){const opt=elem('option','',label);opt.value=id;preset.append(opt);}preset.value=sc.waterPreset||'custom';presetGroup.append(presetLabel,preset);
+ const volGroup=elem('div'),volLabel=elem('label','','Total volume (mL)'),vol=elem('input');vol.type='number';vol.min='0';vol.max='500000';vol.step='any';vol.id='waterVolumeMl';vol.value=String(sc.waterVolumeMl);configureWheel(vol,10,0,500000);volLabel.htmlFor=vol.id;volGroup.append(volLabel,vol);toolbar.append(presetGroup,volGroup);controls.append(toolbar);
+ const switcher=elem('div','water-switch');switcher.setAttribute('role','group');switcher.setAttribute('aria-label','Water editor units');for(const [u,lab] of [['percent','Percent (%)'],['ml','Millilitres (mL)']]){const btn=elem('button',sc.waterUnit===u?'active':'',lab);btn.type='button';btn.addEventListener('click',()=>{sc.waterUnit=u;renderScenario('Hydroponic',s);update();});switcher.append(btn);}controls.append(switcher);
+ const purityHead=elem('div','purity-head');const mixtureVisual=elem('div'),track=elem('div','mix-track'),legend=elem('div','mix-legend');mixtureVisual.append(track,legend);
+ const rows=elem('div');const totalEl=elem('div','water-total'),status=elem('div','water-warning');
+ const redraw=()=>{const volume=Number(sc.waterVolumeMl)||0;let total=0;
+  const purity=Number(sc.waterMix.water)||0;purityHead.replaceChildren(elem('span','','Water purity'),elem('strong','',purity.toFixed(2)+'%'));
+  track.replaceChildren();legend.replaceChildren();
+  const colors={water:'#57b7c7',mineral:'#d6b971',heavy:'#e18a73',chemical:'#c57da8',organic:'#97a66a',physical:'#9ea9b1'};
+  for(const [key,label] of WATER_KEYS){const value=Number(sc.waterMix[key])||0;if(value<=0)continue;const segment=elem('span');segment.style.width=value+'%';segment.style.backgroundColor=colors[key];segment.title=label+': '+value.toFixed(2)+'%';track.append(segment);const legendItem=elem('span');const dot=elem('i');dot.style.backgroundColor=colors[key];legendItem.append(dot,document.createTextNode(label+': '+value.toFixed(2)+'%'));legend.append(legendItem);}
+  track.setAttribute('aria-label','Water mixture composition');track.setAttribute('role','img');
+  if(!legend.childElementCount)legend.textContent='Select a preset or enter component percentages.';for(const [k,label] of WATER_KEYS){const val=Number(sc.waterMix[k])||0;total+=val;const input=rows.querySelector('#mix_'+k),hint=rows.querySelector('#hint_'+k);if(input&&document.activeElement!==input)input.value=String(Number((sc.waterUnit==='percent'?val:val*volume/100).toFixed(5)));if(hint)hint.textContent=sc.waterUnit==='percent'?(val*volume/100).toFixed(2)+' mL':val.toFixed(3)+'% of total';}
+ totalEl.replaceChildren(elem('strong','','Total mixture'),elem('strong','',total.toFixed(3)+'% / '+(total*volume/100).toFixed(2)+' mL'));
+ let message=Math.abs(total-100)<.001&&Number(sc.waterMix.water)>0?'Complete mixture. Water '+Number(sc.waterMix.water).toFixed(2)+'%':total===0?'Empty mixture. No crop health estimate until water is configured.':total>100?'Over 100%. Reduce a component by '+(total-100).toFixed(3)+'%.':'Unassigned: '+(100-total).toFixed(3)+'%. Fill the missing composition before calculating health.';
+ status.textContent=message;status.className='water-warning'+(Math.abs(total-100)<.001&&Number(sc.waterMix.water)>0?' good':'');};
+ const optionalSediment=elem('details','breakdown');optionalSediment.append(elem('summary','','Optional: physical sediment'));
+ for(const [key,label] of WATER_KEYS){const row=elem('div','water-row'),title=elem('label','',label),hint=elem('small');hint.id='hint_'+key;title.htmlFor='mix_'+key;title.append(hint);const input=elem('input');input.type='number';input.id='mix_'+key;input.min='0';input.step='any';input.max=sc.waterUnit==='percent'?'100':'500000';configureWaterMixWheel(input,sc,key);input.setAttribute('aria-label',label+' '+(sc.waterUnit==='percent'?'percent':'millilitres'));row.append(title,input);if(key==='physical')optionalSediment.append(row);else rows.append(row);
+ input.addEventListener('input',()=>{if(input.value==='')return;const v=Number(input.value),volume=Number(sc.waterVolumeMl)||0,pct=sc.waterUnit==='percent'?v:volume>0?v/volume*100:NaN;if(!Number.isFinite(pct)||pct<0||pct>100)return;sc.waterMix[key]=pct;sc.waterPreset='custom';preset.value='custom';redraw();update();});
+ }
+ rows.append(optionalSediment);controls.append(purityHead,mixtureVisual,rows,totalEl,status);const clear=elem('button','','Clear mixture');clear.type='button';clear.addEventListener('click',()=>{sc.waterMix={...WATER_PRESETS.empty};sc.waterPreset='empty';renderScenario('Hydroponic',s);update();});controls.append(clear);
+ preset.addEventListener('change',()=>{const v=preset.value;sc.waterPreset=v;if(WATER_PRESETS[v])sc.waterMix={...WATER_PRESETS[v]};renderScenario('Hydroponic',s);update();});
+ vol.addEventListener('input',()=>{if(vol.value==='')return;const v=Number(vol.value);if(!Number.isFinite(v)||v<0||v>500000)return;sc.waterVolumeMl=v;redraw();update();});
+ water.append(controls,elem('p','micro-note','The example preset reproduces v0.1.3 defaults only. It is not a game-verified source sample. Amounts scale with total volume; composition percentages stay fixed.'));area.append(plant,water);redraw();
+}
+function renderScenario(id,s){
+ if(id==='Hydroponic'){const crop=E.crops[s.scenario.seedType||'nutrifruit_seed'];for(const f of E.harvestFields){if(s.scenario[f.id]===undefined){const v=crop?.traits[f.id]??f.default??(f.id.endsWith('Rank')||f.id==='perennial'?0:undefined);if(v!==undefined)s.scenario[f.id]=v;}}}
+ $('scenarioCard').querySelector('h2').textContent=id==='Hydroponic'?'Hydroponics configuration':'Treatment settings';
+ const panel=$('scenarioCard'),area=$('scenarioFields'),fields=E.scenarioFields[id]||[];
+ panel.hidden=fields.length===0;area.replaceChildren();area.className='scenario-fields';if(!fields.length)return;if(id==='Hydroponic'){renderHydroponic(area,s,fields);return;}
+ for(const f of fields){const group=elem('div','scenario-field'),label=elem('label','',f.label+(f.unit?' ('+f.unit+')':''));const input=elem(f.type==='select'?'select':'input');input.id='sc_'+f.id;label.htmlFor=input.id;
+  if(f.type==='select'){for(const [v,t]of f.options){const option=elem('option','',t);option.value=v;input.append(option);}input.value=s.scenario[f.id]===undefined?(f.default??''):String(s.scenario[f.id]);if(input.selectedIndex<0)input.value='';}
+  else{input.type='number';input.min=String(f.min);input.max=String(f.max);input.step=String(f.step);input.placeholder=f.placeholder||'';input.value=s.scenario[f.id]==null?'':String(s.scenario[f.id]);configureWheel(input,id==='WaterPurifier'&&f.id==='volumeMl'?1000:id==='WaterPurifier'&&f.id==='purityPct'?.1:1,f.min,f.max);}
+  const help=elem('small','',f.hint||'');group.append(label,input,help);area.append(group);
+  input.addEventListener('input',()=>{const val=input.value;if(f.type==='select'){s.scenario[f.id]=val;if(id==='Hydroponic'&&f.id==='seedType'){const crop=E.crops[val];for(const key of ['yieldRank','growthRank','resilienceRank','potencyRank','perennial','caffeineRank','coffeeRank','dreamRank'])s.scenario[key]=crop.traits[key]||0;renderScenario(id,s);}update();return;}if(val===''){delete s.scenario[f.id];update();return;}
+   const n=Number(val);if(Number.isFinite(n)&&n>=f.min&&n<=f.max&&(!(f.step===1)||Number.isInteger(n))){s.scenario[f.id]=n;update();}
+  });
+  input.addEventListener('change',()=>{if(input.type==='number'&&input.value!==''&&(!Number.isFinite(Number(input.value))||Number(input.value)<f.min||Number(input.value)>f.max)){$('error').hidden=false;$('error').textContent='Check '+f.label+' (valid range '+f.min+' to '+f.max+').';}});
+ }
+  if(id==='Evaporator'){
+   const group=elem('div','scenario-field');group.style.gridColumn='1 / -1';
+   const total=elem('div','purity-head');total.id='evaporatorTotal';
+   const hasParts=()=>['waterMl','alcoholMl','lipobondMl'].some(k=>s.scenario[k]!==undefined);
+   const draw=()=>{const n=['waterMl','alcoholMl','lipobondMl'].reduce((a,k)=>a+(Number(s.scenario[k])||0),0);total.replaceChildren(elem('span','','Total evaporative liquid'),elem('strong','',hasParts()?n.toLocaleString(undefined,{maximumFractionDigits:3})+' mL':s.scenario.volatileMl!==undefined?Number(s.scenario.volatileMl).toLocaleString(undefined,{maximumFractionDigits:3})+' mL (legacy)':'0 mL'));};
+   draw();group.append(total,elem('p','small','Enter one or more liquid amounts. Evaporation is shared proportionally; Solvent Recovery collects only Alcohol. Potential recovery assumes receiver space.'));
+   area.append(group);
+   for(const key of ['waterMl','alcoholMl','lipobondMl']){const input=$('sc_'+key);input.addEventListener('input',()=>{if(hasParts())delete s.scenario.volatileMl;draw();update();});}
+  }
+  if(id==='WaterPurifier'){
+   const details=elem('details','breakdown'),summary=elem('summary','','Optional: contaminant-by-contaminant removal');details.append(summary,elem('p','small','Enter all six amounts only if they account for EVERY non-Water component in the container. Unspecified chemicals, extracts, alcohol, solids and additives prevent an exact per-component forecast. Total removal above stays available.'));
+  const grid=elem('div','scenario-fields');for(const [key,label] of [['physicalMl','Physical Contaminant'],['microbesMl','Microbes'],['organicMl','Organic Waste'],['mineralsMl','Mineral'],['heavyMetalMl','Heavy Metal'],['chemicalsMl','Chemical Contaminant']]){
+   const group=elem('div','scenario-field'),lbl=elem('label','',label+' (mL)'),input=elem('input');input.type='number';input.id='sc_'+key;input.min='0';input.max='500000';input.step='0.001';input.placeholder='0 if none';input.value=s.scenario[key]??'';configureWheel(input,1,0,500000);lbl.htmlFor=input.id;group.append(lbl,input);grid.append(group);
+   input.addEventListener('input',()=>{if(input.value===''){delete s.scenario[key];update();return;}const n=Number(input.value);if(Number.isFinite(n)&&n>=0&&n<=500000){s.scenario[key]=n;update();}});
+  }details.append(grid);area.append(details);
+ }
+}
+function setMachine(id){state.machine=id;renderPresets();const m=E.machines.find(x=>x.id===id);$('machineArt').src=images[id]||'';
+ const s=current();renderScenario(id,s);for(const stat of statNames)$(stat).value=String(s[stat]??0);
+ const d=descriptions[id];$('statsHelp').replaceChildren();d.forEach((text,i)=>{const p=elem('p');const strong=elem('strong','',statNames[i][0].toUpperCase()+statNames[i].slice(1)+': ');p.append(strong,document.createTextNode(text));$('statsHelp').append(p);});
+ const chemical=id==='Blender'||id==='ChemFinisher';for(const stat of statNames){$(stat).disabled=chemical;$(stat).title=chemical?'This chemical machine does not use the universal P/E/Q stat pipeline.':'';}
+ const mods=$('modules');mods.replaceChildren();const choices=E.moduleFor(id);
+ if(!choices.length)mods.append(elem('div','empty','No separate specialist modules documented for this machine. Enter its final stats above.'));
+ for(const m of choices){
+  const box=elem('div','mod-row');const label=elem('label','mod-label');const cb=elem('input');cb.type='checkbox';cb.id='mod_'+m.id;cb.checked=(s.modules?.[m.id]||0)>0;label.htmlFor=cb.id;const t=elem('span');t.append(elem('strong','',m.name),elem('small','',m.description));label.append(cb,t);box.append(label);
+  if(m.stack){const quantity=elem('div','mod-qty');const input=elem('input');input.id='count_'+m.id;input.type='number';input.min='1';input.max=m.max||20;input.step='1';input.value=String(Math.max(1,s.modules?.[m.id]||1));input.disabled=!cb.checked;input.setAttribute('aria-label',m.name+' count');quantity.append(elem('small','', '×'),input);box.append(quantity);
+   input.addEventListener('input',()=>{if(!cb.checked)return;const n=Number(input.value);if(Number.isInteger(n)&&n>=1&&n<=(m.max||20)){s.modules[m.id]=n;update();}});
+   input.addEventListener('change',()=>{const n=Number(input.value);s.modules[m.id]=Number.isFinite(n)?Math.max(1,Math.min(m.max||20,Math.trunc(n))):1;input.value=String(s.modules[m.id]);update();});
+  }else box.append(elem('span','mod-single','On / Off'));
+  cb.addEventListener('change',()=>{const inp=$('count_'+m.id);if(inp)inp.disabled=!cb.checked;s.modules[m.id]=cb.checked?(inp?Math.max(1,Math.min(m.max||20,Number(inp.value)||1)):1):0;if(id==='Furnace'&&m.id==='blast'){if(!cb.checked&&Number(s.scenario.oreCount)>2)delete s.scenario.oreCount;renderScenario(id,s);}update();});
+  box.classList.toggle('checked',cb.checked);mods.append(box);
+ }
+ $('refLink').replaceChildren();const a=elem('a','',m.name+' reference (static 0.46D)');a.href=m.source;a.target='_blank';a.rel='noopener noreferrer';$('refLink').append(a);
+ const ref=elem('a','','Machines and module rules');ref.href='https://probably-stolen.nicokobo.com/en/collections/machines-and-modules';ref.target='_blank';ref.rel='noopener noreferrer';$('refLink').append(document.createTextNode(' · '),ref);
+ if(id==='MoistureFarm'){const wrap=elem('div','mod-row');const label=elem('label','aux-label');label.htmlFor='activeFarms';label.append(elem('strong','', 'Qualifying active farms sharing air'),elem('small','', 'Counts powered, equipped farms with eligible receiving space, not just owned machines.'));
+ const inp=elem('input');inp.type='number';inp.id='activeFarms';inp.min='1';inp.max='100';inp.step='1';inp.value=String(s.activeFarms||1);inp.style.width='76px';inp.addEventListener('input',()=>{const n=Number(inp.value);if(Number.isInteger(n)&&n>=1&&n<=100){s.activeFarms=n;update();}});inp.addEventListener('change',()=>{inp.value=String(s.activeFarms||1);});wrap.append(label,inp);mods.prepend(wrap);}
+ update();}
+function format(n,places=0){if(!Number.isFinite(n))return 'Unspecified';return n.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:places});}
+function metricCard(m,base){const box=elem('article','result');const displayLabels=state.machine==='WaterPurifier'?{'Maximum nightly removal budget':'Maximum cleaning','Remaining non-Water contents':'Contaminants left','Modeled final purity':'Purity after treatment','Starting non-Water volume':'Starting contaminants'}:{};const label=elem('div','name',displayLabels[m.label]||m.label);const value=elem('div','value');const digits=m.precision||0;value.textContent=m.display??format(m.value,digits);value.append(elem('span','unit',m.unit));if(m.unit==='mL'&&Number.isFinite(m.value)&&Math.abs(m.value)>=1000)value.append(elem('span','unit','('+format(m.value/1000,3)+' L)'));const baselineMetric=base?.isBaseline===true;const baseLine=elem('div','base',baselineMetric?'Base: '+format(base.value,base.precision||0)+' '+base.unit:'Conditional estimate from the scenario above');if(baselineMetric&&m.value!==base.value){baseLine.append(elem('span','delta',m.value>base.value?'▲ Changed':'▼ Changed'));}
+ box.append(label,value);return box;}
+function update(){const s=current();$('error').hidden=true;let result;try{result=E.evaluate(state.machine,s)}catch(err){$('error').hidden=false;$('error').textContent=err.message;return;}
+ const baseline=E.evaluate(state.machine,{performance:0,efficiency:0,quality:0,activeFarms:1,modules:{}});
+  const out=$('metrics');out.replaceChildren();
+  if(state.machine==='Hydroponic'){
+   const h=result.raw.harvest,byId=Object.fromEntries(result.metrics.map(m=>[m.id,m]));
+   const summary=elem('div','summary-three');
+   for(const [id,label,unit] of [['harvestQuantity','Harvest','items'],['harvestCycles','Cycles',''],['harvestHealth','Health','%']]){
+    const metric=byId[id],box=elem('div','summary-stat');box.append(elem('div','summary-label',label));
+    const value=elem('div','summary-value',metric?(metric.display??format(metric.value,metric.precision||0)):'—');
+    if(metric&&unit)value.append(elem('small','',' '+unit));box.append(value);
+    box.append(elem('div','summary-note',id==='harvestQuantity'?'Expected produce':id==='harvestCycles'?'Usually one per day; boosts can add more':'Projected harvest condition'));summary.append(box);
+   }out.append(summary);
+   if(h){
+    const progress=Number(byId.progress?.value)||0,need=h.work||0,remaining=h.remaining??need;
+    const panel=elem('section','growth-panel');const title=elem('div','growth-title');
+    title.append(elem('span','','Growth progress per cycle'),elem('span','',progress+' / '+need+' work ('+(need>0?(100*progress/need).toFixed(1):'0.0')+'%)'));panel.append(title);
+    const track=elem('div','growth-track'),bar=elem('span');bar.style.width=(need>0?Math.max(0,Math.min(100,100*progress/need)):0)+'%';track.append(bar);panel.append(track);
+    panel.append(elem('div','growth-caption','Total required: '+need+' work  ·  Remaining: '+remaining+' work  ·  '+(h.cycles===null?'Cycles unavailable':h.cycles+' cycles remaining')));out.append(panel);
+    if(h.baseYield!==undefined){
+     const list=h.outputs.map(o=>Object.values(o).reduce((a,b)=>a+b,0));const finalText=list.length? (Math.min(...list)===Math.max(...list)?String(list[0]):Math.min(...list)+'–'+Math.max(...list)):'0';
+     const note=elem('div','harvest-breakdown');note.append(elem('strong','','Harvest breakdown: '),document.createTextNode(h.baseYield+' genetic base '+(h.qualityExtra>=0?'+ ':'− ')+Math.abs(h.qualityExtra)+' from machine Quality '+(h.moduleExtra>=0?'+ ':'− ')+Math.abs(h.moduleExtra)+' specialist bonus = '+(h.baseYield+h.qualityExtra+h.moduleExtra)+' before health adjustment. Expected '+finalText+' after health.'));out.append(note);
+    }
+   }
+   const chemistry=result.metrics.filter(m=>m.id.startsWith('crop_'));
+   if(chemistry.length){
+    const panel=elem('section','compact-panel');panel.append(elem('h3','','Harvest Chemistry'));
+    const table=elem('table','compact-table'),thead=elem('thead'),header=elem('tr');for(const label of ['Component','Whole harvest','Per item (average)'])header.append(elem('th','',label));thead.append(header);table.append(thead);
+    const tbody=elem('tbody');const qs=h?.outputs?.map(o=>Object.values(o).reduce((a,b)=>a+b,0))||[];
+    const amountText=m=>m.display??format(m.value,3);for(const m of chemistry){const tr=elem('tr');const per=qs.length===1&&qs[0]>0?format(m.value/qs[0],3)+' mL':qs.length>1&&Math.min(...qs)>0?format(m.value/Math.max(...qs),3)+'–'+format(m.value/Math.min(...qs),3)+' mL (approx.)':'—';
+      tr.append(elem('td','',m.label.replace(/ in harvest$/,'')),elem('td','',amountText(m)+' mL'),elem('td','',per));tbody.append(tr);}
+    table.append(tbody);panel.append(table);panel.append(elem('p','quick-help','Whole-harvest totals are modeled; per-item amounts are averages, not individually simulated.'));out.append(panel);
+   }
+   const technical=result.metrics.filter(m=>!['harvestQuantity','harvestCycles','harvestHealth'].includes(m.id)&&!m.id.startsWith('crop_'));
+   if(technical.length){const details=elem('details','result-breakdown');details.append(elem('summary','','Technical statistics ('+technical.length+')'));
+    const panel=elem('div','compact-panel'),table=elem('table','compact-table'),body=elem('tbody');for(const m of technical){const tr=elem('tr');tr.append(elem('td','',m.label),elem('td','',m.display??format(m.value,m.precision||0)+' '+m.unit));body.append(tr);}table.append(body);panel.append(table);details.append(panel);out.append(details);}
+  }else if(state.machine==='Evaporator'){
+    const byId=Object.fromEntries(result.metrics.map(m=>[m.id,m]));
+    const hasParts=['waterMl','alcoholMl','lipobondMl'].some(k=>s.scenario?.[k]!==undefined&&s.scenario?.[k]!==null&&s.scenario?.[k]!=='');
+    const hasLegacy=!hasParts&&s.scenario?.volatileMl!==undefined;
+    const headline=elem('div','evap-overview');
+    for(const [key,label,note] of [
+      ['budget','Evaporation capacity','Maximum per cycle'],
+      [hasParts?'actualEvaporated':'recovery',hasParts?'Evaporated this cycle':'Recovery efficiency',hasParts?'From the entered mixture':'Of eligible evaporated liquid']]){
+      const m=byId[key];if(!m)continue;
+      const card=elem('div','summary-stat');card.append(elem('div','summary-label',label));
+      const value=elem('div','summary-value',format(m.value,m.precision||0)+' '+m.unit);
+      card.append(value,elem('div','summary-note',note));headline.append(card);
+    }
+    out.append(headline);
+    if(hasParts){
+      const total=byId.volatileTotal?.value||0,evap=byId.actualEvaporated?.value||0,recovered=byId.recoverTotal?.value||0;
+      const panel=elem('section','compact-panel');panel.append(elem('h3','','Liquid breakdown'));
+      const table=elem('table','compact-table'),head=elem('tr');
+      for(const label of ['Liquid','Input','Evaporated','Recovered','Left'])head.append(elem('th','',label));
+      const thead=elem('thead');thead.append(head);table.append(thead);
+      const tbody=elem('tbody');let hasRows=false;
+      for(const [key,label] of [['waterMl','Water'],['alcoholMl','Alcohol'],['lipobondMl','Lipobond Agent']]){
+        const amount=Number(s.scenario[key])||0;if(amount<=0)continue;hasRows=true;
+        const removed=byId['evap_'+key]?.value||0,rec=byId['recover_'+key]?.value||0;
+        const tr=elem('tr');for(const cell of [label,format(amount,3),format(removed,3),format(rec,3),format(Math.max(0,amount-removed),3)])tr.append(elem('td','',cell));tbody.append(tr);
+      }
+      if(!hasRows){const tr=elem('tr'),td=elem('td','muted','Enter liquid volumes to see the breakdown.');td.colSpan=5;tr.append(td);tbody.append(tr);}
+      if(hasRows){const tr=elem('tr');for(const cell of ['Total',format(total,3),format(evap,3),format(recovered,3),format(Math.max(0,total-evap),3)])tr.append(elem('td','',cell));tbody.append(tr);}
+      table.append(tbody);panel.append(table);
+      panel.append(elem('p','quick-help','All amounts in mL. Recovered amounts are potential output before receiver limits.'));
+      out.append(panel);
+    }else if(hasLegacy){const m=byId.actualEvaporated;if(m)out.append(elem('p','evap-footnote','Legacy combined mixture: '+format(m.value,3)+' mL evaporated. Enter individual liquids for the breakdown.'));}
+    const tech=elem('details','result-breakdown');tech.append(elem('summary','','Technical statistics'));
+    const techPanel=elem('div','compact-panel'),table=elem('table','compact-table'),body=elem('tbody');
+    for(const key of ['energy','recovery']){const m=byId[key];if(!m)continue;const tr=elem('tr');tr.append(elem('td','',m.label),elem('td','',format(m.value,m.precision||0)+' '+m.unit));body.append(tr);}
+    table.append(body);techPanel.append(table);tech.append(techPanel);out.append(tech);
+  }else for(const metric of result.metrics){const original=baseline.metrics.find(m=>m.id===metric.id);const prev=original?{...original,isBaseline:true}:metric;out.append(metricCard(metric,prev));}
+ if(result.raw.grade){const card=elem('article','result span');card.append(elem('div','name','Generated water grade'),elem('div','value',result.raw.grade),elem('div','base','Sampled purity range: '+result.raw.purityRange));out.append(card);}
+ const details=$('details');details.replaceChildren();
+ for(const text of result.details){const node=elem('div','detail',text);details.append(node);}
+ if(!result.details.length)details.append(elem('div','empty','No extra machine-specific effects documented.'));
+ const warning=$('resultWarning');warning.hidden=!result.warnings.length;warning.textContent=result.warnings.join(' ');
+ const allMods=E.moduleFor(state.machine),active=allMods.filter(m=>Number(s.modules?.[m.id])>0).length;
+ $('moduleCount').textContent=active+' of '+allMods.length+' enabled';
+ for(const box of $('modules').querySelectorAll('.mod-row')){const cb=box.querySelector('input[type=checkbox]');if(cb)box.classList.toggle('checked',cb.checked);}
+ save();}
+function copySummary(){const r=E.evaluate(state.machine,current());const lines=['PSMSC v0.1.11 | '+r.machine.name,'Final P / E / Q: '+r.inputs.performance+' / '+r.inputs.efficiency+' / '+r.inputs.quality,...Object.entries(current().scenario||{}).map(([k,v])=>'Scenario '+k+': '+v),...r.metrics.map(m=>m.label+': '+(m.display??format(m.value,m.precision||0))+' '+m.unit),...r.details.map(x=>'• '+x),'Reference: '+r.machine.source];const text=lines.join('\n');if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>{$('copy').textContent='Copied!';setTimeout(()=>{$('copy').textContent='Copy result summary'},1400)}).catch(()=>prompt('Copy this result:',text));}else prompt('Copy this result:',text);}
+E.machines.forEach(m=>{const o=elem('option','',m.name);o.value=m.id;$('machine').append(o)});
+$('machine').value=state.machine;$('machine').addEventListener('change',()=>setMachine($('machine').value));
+for(const stat of statNames)configureWheel($(stat),1,-100000,100000);
+for(const stat of statNames)$(stat).addEventListener('input',()=>{const v=$(stat).value;if(v.trim()===''){$('error').hidden=false;$('error').textContent='Enter '+stat+' before calculating.';return;}const n=Number(v);if(Number.isFinite(n)&&Number.isInteger(n)&&Math.abs(n)<=100000){current()[stat]=n;update();}else{$('error').hidden=false;$('error').textContent='Use whole-number percentages, within ±100000.';}});
+$('reset').addEventListener('click',()=>{if(!confirm('Reset current machine settings? Saved presets will remain untouched.'))return;state.byMachine[state.machine]={performance:0,efficiency:0,quality:0,modules:{},activeFarms:1,scenario:{}};setMachine(state.machine);showPresetStatus('Current machine settings reset. Saved presets were not changed.');});
+$('copy').addEventListener('click',copySummary);
+window.PSMSC_APP={getState:()=>JSON.parse(JSON.stringify(state)),update,loadPreset:applyPreset,renderPresets};setMachine(state.machine);
+})();
+</script>
+</body></html>
+
