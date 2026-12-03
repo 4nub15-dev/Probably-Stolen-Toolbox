@@ -4,7 +4,7 @@ A free, unofficial, non-commercial collection of community-made webtools, calcul
 
 ## Project status
 
-The repository is currently a private staging workspace. The [Toolbox homepage](docs/index.html), shared navigation, Appraisal Workbench v1.5.2 and PS Ranching Tool v1.3.34 are present. Remaining projects will be reviewed and imported individually before any public launch. No public releases are available yet.
+The repository is currently a private staging workspace. The [Toolbox homepage](docs/index.html), shared navigation, Appraisal Workbench v1.5.2, PS Ranching Tool v1.3.34 and PS Aquaponics v0.1.20 are present. Remaining projects will be reviewed and imported individually before any public launch. No public releases are available yet.
 
 ## Webtools
 
@@ -29,6 +29,6 @@ Mod installation instructions, compatible game versions and downloadable builds 
 
 ## Development
 
-See [AGENTS.md](AGENTS.md) for repository development and release rules. Appraisal and Ranching have been imported; other webtools and mods remain pending.
+See [AGENTS.md](AGENTS.md) for repository development and release rules. Appraisal, Ranching and Aquaponics have been imported; other webtools and mods remain pending.
 
 This is an unofficial community project.
