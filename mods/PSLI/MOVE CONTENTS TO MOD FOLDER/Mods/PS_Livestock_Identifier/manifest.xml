@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>ps_livestock_identifier</ID>
+  <Name>PS Livestock Identifier</Name>
+  <Author>4nub15</Author>
+  <ModVersion>0.4.0</ModVersion>
+  <Description>Shows permanent rat and fish labels, preserving names outside vanilla save files.</Description>
+  <GameVersions>
+    <Version>0.46D</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>PSLivestockIdentifier.dll</Assembly>
+  </Assemblies>
+  <Capabilities>
+    <Capability>files</Capability>
+  </Capabilities>
+</Manifest>

@@ -1,0 +1,24 @@
+MANUAL BUILD / INSTALL - PS Livestock Identifier v0.4.0
+=============================================================
+
+Automatic method: double-click BUILD.cmd while the game is closed.
+
+For build + stage only, without auto-install:
+    BUILD.cmd -StageOnly
+
+To build with no scripts, open Command Prompt in the extracted
+PS_Livestock_Identifier folder and run:
+
+    dotnet build ".\src\PSLivestockIdentifier.csproj" -c Release "-p:GameRoot=<game root>"
+
+Adjust the game path if yours is different. After a successful build, copy:
+
+    src\bin\Release\netstandard2.1\PSLivestockIdentifier.dll
+
+into the kit's staged folder:
+
+    MOVE CONTENTS TO MOD FOLDER\Mods\PS_Livestock_Identifier\
+
+Then copy that staged Mods folder into the game root. The installed mod
+folder should contain ONLY manifest.xml and PSLivestockIdentifier.dll.
+Do not copy source or script files into the game's Mods directory.
